@@ -1,5 +1,7 @@
 Welcome to the Habitat team!
 
+# Github
+- [ ] Get an invite from a team member to join the habitat-core-maintainers team in the Habitat Github org
 # Communication
 ## Slack
 - [ ] Create account on Habitat Community Slack: http://slack.habitat.sh/
@@ -19,7 +21,7 @@ Habitat uses 1password for shared secrets management.
 - [ ] Have a team member invite you to 1password.
 - [ ] Setup 1password.
 # Project Tracking and Issue Tracking
-The Habitat team peforms all their development in the open to help promote and encourage a thiving and health community. The JIRA project for habitat is no longer active and should not be used.
+The Habitat team performs all their development in the open to help promote and encourage a thriving and health community. The JIRA project for habitat is no longer active and should not be used.
 - [Habitat Issue Tracking](https://github.com/habitat-sh/habitat/issues)
 - [Habitat Project Tacking / Kanban Board](https://github.com/habitat-sh/habitat/projects/1)
 # Books & Documentation
