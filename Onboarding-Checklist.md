@@ -1,0 +1,40 @@
+Welcome to the Habitat team!
+
+# Communication
+## Slack
+- [ ] Create account on Habitat Community Slack: http://slack.habitat.sh/
+- [ ] Get invite from a team member to join [#core-maintainers](https://habitat-sh.slack.com/messages/core-maintainers)
+- [ ] Join [#general](https://habitat-sh.slack.com/messages/general) [#notifications](https://habitat-sh.slack.com/messages/notifications) [#documentation](https://habitat-sh.slack.com/messages/documentation)
+- [ ] Get added to @core-maintainers list
+## E-Mail
+- [ ] Get added to `humans@habitat.sh` mailing list.
+# Calendar Events
+Have a team member invite you to the following:
+- [ ] Habitat Standup
+- [ ] Habitat Release Hangout (Recurring)
+- [ ] Habitat Demo (Recurring
+- [ ] Habitat Retro (Recurring)
+# Shared Secrets
+Habitat uses 1password for shared secrets management.
+- [ ] Have a team member invite you to 1password.
+- [ ] Setup 1password.
+# Project Tracking and Issue Tracking
+The Habitat team peforms all their development in the open to help promote and encourage a thiving and health community. The JIRA project for habitat is no longer active and should not be used.
+- [Habitat Issue Tracking](https://github.com/habitat-sh/habitat/issues)
+- [Habitat Project Tacking / Kanban Board](https://github.com/habitat-sh/habitat/projects/1)
+# Books & Documentation
+## Required Reading
+- [ ] Read the [CONTRIBUTING.md](https://github.com/habitat-sh/habitat/blob/master/CONTRIBUTING.md)
+- [ ] Read the [CODE_OF_CONDUCT.md](https://github.com/habitat-sh/habitat/blob/master/CODE_OF_CONDUCT.md)
+## Recommended
+- [Habitat Tutorial](https://www.habitat.sh/tutorials/)
+- [Habitat Documentation](https://www.habitat.sh/docs/overview/)
+- [Habitat Brown Bag Sessions (videos)](https://drive.google.com/drive/folders/0B99V4YkYOnOjV3NyVXhJTmMtcjQ)
+- [Builder Architecture Overview (video)](https://habitat-sh.slack.com/files/nellshamrell/F4N64704C/builder-architecture-overview.mp4)
+- [The Rust Programming Language eBook](https://doc.rust-lang.org/book/)
+# Rust Resources
+- [excercism.io tutorials](http://exercism.io/languages/rust/about)
+- [Rust Playground](https://play.rust-lang.org/)
+- [Rust Forum](https://users.rust-lang.org/)
+- Official [#rust-beginners IRC Channel (via irccloud)](https://www.irccloud.com/#!/ircs://irc.mozilla.org:6697/%23rust-beginners)
+- Official [#rust IRC Channel (via irccloud)](https://www.irccloud.com/#!/ircs://irc.mozilla.org:6697/%23rust)
