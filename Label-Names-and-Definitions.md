@@ -5,7 +5,7 @@ Adopted from [the rust wiki](https://github.com/rust-lang/rust-wiki-backup/blob/
 | *AREA TAGS*                           | What part of the code is relevant.                |
 | A-builder                             | Issue encountered or work involves the build system.|
 | A-cli                                 | hab binary behaviors.                             |
-| A-documentation                       | Documentation bug.                                |
+| A-documentation                       | Issue area is specifically documentation, web or otherwise.                                |
 | A-habitat.sh                          | An issue involving the habitat.sh website or its functionality. |
 | A-plan-build                      | Related specifically to the code/process of building a package.          |
 | A-scaffolding                     | Scaffolding issues or features.                   |
