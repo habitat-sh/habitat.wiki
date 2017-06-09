@@ -19,7 +19,7 @@ Adopted from [the rust wiki](https://github.com/rust-lang/rust-wiki-backup/blob/
 | C-release                         | Tag used in triggering our release process.       |
 | C-RFC                             | Issue is new/future functionality that requires maintainer discussion. |
 | *EFFORT TAGS*                     | Should a contributor undertake, what is the estimated effort level. |
-| E-easy                            | Straightforward. Recommended for a new contirbutor. |
+| E-easy                            | Straightforward. Recommended for a new contributor. |
 | E-less-easy                       | Variable effort required; may require a mentor. Recommended starting point should be included in the issue. |
 | E-hard                            | Very difficult. Do not attempt without significant relevant experience and motivation. |
 | E-mentored                        | Variable effort required; Solid issue to pair on with a mentor. |
