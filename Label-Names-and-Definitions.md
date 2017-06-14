@@ -29,9 +29,13 @@ Adopted from [the rust wiki](https://github.com/rust-lang/rust-wiki-backup/blob/
 | L-ruby                            |                                                   |
 | L-rust                            |                                                   |
 | L-shell                           |                                                   |
+| *PLATFORM TAGS* Prefix "P-"       | Issue is in regards to specific platform.         |
+| P-windows                         |                                                   |
+| P-macOS                           |                                                   |
+| P-linux                           |                                                   |
 | *STATUS TAGS*                     | The current status of an issue or pull request.   |
 | S-awaiting-merge                  |                                                   |
-| S-awaiting-review                 |
+| S-awaiting-review                 |                                                   |
 | S-needs-decision                  | Issue is waiting on core maintainers to deliver a decision on status. |
 | S-needs-discussion                | Issue requires deliberation from community and core-maintainers. |
 | S-DO-NOT-MERGE                    | 
