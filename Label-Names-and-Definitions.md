@@ -29,7 +29,7 @@ Adopted from [the rust wiki](https://github.com/rust-lang/rust-wiki-backup/blob/
 | L-ruby                            |                                                   |
 | L-rust                            |                                                   |
 | L-shell                           |                                                   |
-| *PLATFORM TAGS* Prefix "P-"       | Issue is in regards to specific platform.         |
+| *PLATFORM TAGS*                   | Issue is in regards to specific platform.         |
 | P-windows                         |                                                   |
 | P-macOS                           |                                                   |
 | P-linux                           |                                                   |
