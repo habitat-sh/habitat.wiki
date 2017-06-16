@@ -52,10 +52,12 @@ This file is the canonical source for how the Habitat project is maintained.
 * Open a Developer Certificate of Origin-signed (DCO-signed) Pull Request
   (anyone)
 * Code reviewed by a Maintainer, Lieutenant, or Project Lead. Approval is
-  indicated by :+1: on the pull request.
+  indicated by :+1: on the pull request. Sometimes the :+1: will come in the for
+  of a dank gif.
 * Merged after :+1: vote or `r+` by at least one Maintainer for the component(s)
   affected by your patch.  The merge is initiated by an `r+` from an approved
   maintainer.
+* Dang gifs are an integral part of PR approval.
 
 ### Pull Request Review and Merge Automation
 
