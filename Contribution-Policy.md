@@ -85,9 +85,8 @@ Messages to and from the bots are brokered via the account @thesentinels. First,
 we use [Facebook's mention bot](https://github.com/facebook/mention-bot) to
 identify potential reviewers for a pull request based on the blame information
 in the relevant diff. @thesentinels can also receive incoming commands from
-reviewers to approve PRs. These commands are routed to a [homu
-bot](https://github.com/barosl/homu) that will automatically merge a PR when
-sufficient reviewers have provided a +1 (or `r+` in homu terminology).
+reviewers to approve PRs. These commands are routed to a bot that will automatically 
+merge a PR when a reviewer with sufficient priviliges issues an `@thesentinels approve`.
 
 Any Maintainer may vote :-1: on a patch, which increases the requirement for a
 patch to be merged to an absolute majority of Maintainers for the affected
