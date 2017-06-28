@@ -57,7 +57,6 @@ Every Tuesday afternoon there is a public, open triage process focused on making
 # Contributing Code
 
 ## Feature Pipeline
-Feature Pipeline
 
 A majority of the feature work the core team is doing currently is prioritized by the Habitat product owner. Those features will be given issues and labels like all other work in the codebase and added onto the core engineering project board. Many of the issues on this board are created by the core maintainers. But this board will also include features and bugs that have the Accepted Minor milestone.
 
@@ -94,7 +93,7 @@ Any Maintainer may vote :-1: on a patch, which increases the requirement for a
 patch to be merged to an absolute majority of Maintainers for the affected
 component(s), unless that Maintainer later changes their vote.
 
-## Patch Appeals Process
+## Patch and Issues Appeals Process
 
 There may be cases where someone wishes to appeal a Maintainer decision. In this
 event, the "chain of command" for the appeals process is as follows.
