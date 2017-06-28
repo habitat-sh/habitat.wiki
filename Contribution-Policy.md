@@ -77,7 +77,7 @@ In the case of an RFC being opened the core maintainers may request separate iss
 * Merged after :+1: vote or `r+` by at least one Maintainer for the component(s)
   affected by your patch.  The merge is initiated by an `r+` from an approved
   maintainer.
-* Dang gifs are an integral part of PR approval.
+* Dank gifs are an integral part of PR approval.
 
 ### Pull Request Review and Merge Automation
 
