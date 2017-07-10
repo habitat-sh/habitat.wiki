@@ -23,6 +23,10 @@ The Habitat team owns and operates our own services.  We are responsible for the
 More about Chef’s incident and learning review(post-mortems) can be found at https://chefio.atlassian.net/wiki/pages/viewpage.action?spaceKey=ENG&title=Incidents+and+Post+Mortems 
  
 During your on-call rotation, it is expected that you won’t have the same focus on your assigned cards and that you might be more interrupt-driven.  This is a good thing because your teammates can stay focused knowing that their backs are being watched.  You benefit likewise when you are off rotation.
+
+### Handing off coverage when you're on call
+
+If you'll be unavailable during a portion of your on-call duty, hand off coverage to another member of the team by setting up a PagerDuty override. [See the PagerDuty docs](https://support.pagerduty.com/v1/docs/editing-schedules#section-create-and-delete-overrides) for instructions on how to do that. 
  
 ## Current state of Production
 
