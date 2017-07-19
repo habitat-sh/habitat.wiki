@@ -17,4 +17,22 @@ resource "aws_iam_user" "nshamrell" {
   name = "your_active_directory_user_name"
 }
 ```
+1. Then add you resource to the users hash that looks like this
+```bash
+  users = [
+    "${aws_iam_user.adam.name}",
+    "${aws_iam_user.eeyun.name}",
+    "${aws_iam_user.fnichol.name}",
+    "${aws_iam_user.jdunn.name}",
+    "${aws_iam_user.reset.name}",
+    "${aws_iam_user.jblack.name}",
+    "${aws_iam_user.smurawski.name}",
+    "${aws_iam_user.tasha.name}",
+    "${aws_iam_user.mwrock.name}",
+    "${aws_iam_user.nshamrell.name}",
+    "${aws_iam_user.salam.name}",
+    "${aws_iam_user.cmaier.name}",
+  ]
+}
+```
 
