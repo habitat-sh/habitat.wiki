@@ -6,6 +6,7 @@ Let's use Terraform to spin up a new acceptance environment!
 * Access to habitat team 1password account (talk to a current Habitat team member)
 * Access to the Habitat AWS account (talk to the Chef help desk)
 * IAM account on the AWS account (talk to a current Habitat team member and ask them to create an IAM account on the Habitat AWS account for you)
+* [AWS command line](https://aws.amazon.com/cli/)
 * Fastly access (talk to Jamie)
 
 # Set up
@@ -39,4 +40,25 @@ Let's use Terraform to spin up a new acceptance environment!
     ]
   }
   ```
+* Open a pull request with these changes and ping @core-maintainers in Slack to review and merge it. 
+
 ## Setup up your AWS profile
+* Head over to the Habitat AWS web console (you should be able to access this through Okta)
+* Click on "IAM" under the "Security, Identity, and Compliance" heading
+* Click on "Users" under "IAM Resources"
+* Click on your user name (note - you will need to click on the name itself, not check the box)
+* Click on "Security credentials" 
+* Click on "Create Access key"
+* Save the credentials (access key id and secret access key) some place safe
+* Now head back to your workstation
+* Run this command
+  ```
+    $ aws configure
+  ```
+* Fill in these values when prompted
+  * AWS Access Key ID (which you just created)
+  * AWS Secret Access Key (which you just created)
+  * Default region (use "us-west-2")
+  * Output format (leave as the default)
+
+## Set up your certificates
