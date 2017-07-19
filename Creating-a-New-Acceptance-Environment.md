@@ -7,17 +7,17 @@ Let's use Terraform to spin up a new acceptance environment!
 * Fastly access (talk to Jamie)
 
 # Set up
-1. Install [Terraform 0.9.x](https://www.terraform.io/downloads.html) to your local machine
-1. Head over to the [Cloud Environments repo](https://github.com/habitat-sh/cloud-environments/)
-1. Clone Cloud Environments to your local workstation.
-1. Open up cloud-environments/habitat-common/iam.tf with your preferred text editor
-1. Add a new resource that looks like this (put it near the others that follow this model)
+* Install [Terraform 0.9.x](https://www.terraform.io/downloads.html) to your local machine
+* Head over to the [Cloud Environments repo](https://github.com/habitat-sh/cloud-environments/)
+* Clone Cloud Environments to your local workstation.
+* Open up cloud-environments/habitat-common/iam.tf with your preferred text editor
+* Add a new resource that looks like this (put it near the others that follow this model)
   ```bash
   resource "aws_iam_user" "nshamrell" {
     name = "your_active_directory_user_name"
   }
   ```
-1. Then add you resource to the users hash that looks like this
+* Then add you resource to the users hash that looks like this
   ```bash
     users = [
       "${aws_iam_user.adam.name}",
