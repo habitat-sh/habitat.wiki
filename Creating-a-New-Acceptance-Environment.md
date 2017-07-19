@@ -1,3 +1,5 @@
+**NOTE: This is for spinning up a completely new acceptance environment, not editing an existing one.**
+
 Let's use Terraform to spin up a new acceptance environment!
 
 # Pre-Requisites
@@ -8,8 +10,10 @@ Let's use Terraform to spin up a new acceptance environment!
 
 # Set up
 * Install [Terraform 0.9.x](https://www.terraform.io/downloads.html) to your local machine
-* Head over to the [Cloud Environments repo](https://github.com/habitat-sh/cloud-environments/)
-* Clone Cloud Environments to your local workstation.
+* Head over to the [cloud-environments repo](https://github.com/habitat-sh/cloud-environments/)
+* Clone cloud-environments to your local workstation.
+
+## Add yourself to the cloud-enviroments repo
 * Open up cloud-environments/habitat-common/iam.tf with your preferred text editor
 * Add a new resource that looks like this (put it near the others that follow this model)
   ```bash
@@ -35,4 +39,4 @@ Let's use Terraform to spin up a new acceptance environment!
     ]
   }
   ```
-
+## Setup up your AWS profile
