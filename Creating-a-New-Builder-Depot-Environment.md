@@ -124,5 +124,20 @@ Let's use Terraform to spin up a new acceptance environment!
   ```
 * Now paste what you just copied into that file, save, and close.
 
+## Set up habitat-srv-admin key pair
+
+One more key pair to go!
+
+### Private habitat-srv-admin key
+* Head to the team Habitat vault
+* Click on "habitat-srv-admin - srv admin"
+* Click the download button
+* Place the downloaded file in ~/.aws
+
+### Public habitat-srv-admin key
+* Head back to the team Habitat vault
+* Click on "habitat-srv-admin.pub - srv admin"
+* Click the download button
+* Place the downloaded file in ~/.aws
 
 ## Spin things up with Terraform
