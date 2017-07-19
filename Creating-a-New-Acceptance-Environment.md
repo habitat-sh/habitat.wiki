@@ -1,4 +1,20 @@
-(This guide is currently still in progress!)
+Let's use Terraform to spin up a new acceptance environment!
 
-Pre-requisites:
+# Pre-Requisites
+* Access to habitat team 1password account (talk to a current Habitat team member)
+* Access to the Habitat AWS account (talk to the Chef help desk)
+* IAM account on the AWS account (talk to a current Habitat team member and ask them to create an IAM account on the Habitat AWS account for you)
+* Fastly access (talk to Jamie)
+
+# Set up
+1. Install [Terraform 0.9.x](https://www.terraform.io/downloads.html) to your local machine
+1. Head over to the [Cloud Environments repo](https://github.com/habitat-sh/cloud-environments/)
+1. Clone Cloud Environments to your local workstation.
+1. Open up cloud-environments/habitat-common/iam.tf with your preferred text editor
+1. Add a new resource that looks like this (put it near the others that follow this model)
+```bash
+resource "aws_iam_user" "nshamrell" {
+  name = "your_active_directory_user_name"
+}
+```
 
