@@ -12,11 +12,11 @@ Let's use Terraform to spin up a new acceptance environment!
 1. Clone Cloud Environments to your local workstation.
 1. Open up cloud-environments/habitat-common/iam.tf with your preferred text editor
 1. Add a new resource that looks like this (put it near the others that follow this model)
-```bash
-resource "aws_iam_user" "nshamrell" {
-  name = "your_active_directory_user_name"
-}
-```
+  ```bash
+  resource "aws_iam_user" "nshamrell" {
+    name = "your_active_directory_user_name"
+  }
+  ```
 1. Then add you resource to the users hash that looks like this
 ```bash
   users = [
