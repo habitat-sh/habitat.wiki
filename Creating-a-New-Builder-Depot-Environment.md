@@ -62,3 +62,67 @@ Let's use Terraform to spin up a new acceptance environment!
   * Output format (leave as the default)
 
 ## Set up your certificates
+* Head over the the Habitat team 1Password account
+* Head to the Shared vault
+* Click on "*.acceptance.habitat.sh SSL Cert"
+
+### ssl_private_key
+* Find the line that looks like this:
+  ```
+  ==star_acceptance_habitat_sh.key==
+  ```
+* Now copy everything below that line starting with 
+  ```
+  -----BEGIN PRIVATE KEY-----
+  ```
+  to
+  ```
+  -----END PRIVATE KEY-----
+  ```
+* Head back to your cloud-environments repo on your workstation and create a new file
+  ```
+    $ vim ssl_private_key
+  ```
+* Now paste what you just copied into that file, save, and close.
+
+## ssl_certificate
+* Now head back to the "*.acceptance.habitat.sh SSL Cert" in the team Habitat vault
+* Find the line that looks like this: 
+  ```
+  ==star_acceptance_habitat_sh.crt==  
+  ```
+* Now copy everything below that line starting with 
+  ```
+  -----BEGIN CERTIFICATE-----
+  ```
+  to
+  ```
+  -----END CERTIFICATE-----
+  ```
+* Head back to your cloud-environments repo on your workstation and create a new file
+  ```
+    $ vim ssl_certificate
+  ```
+* Now paste what you just copied into that file, save, and close.
+## ssl_cert_chain
+* Now head back to the "*.acceptance.habitat.sh SSL Cert" in the team Habitat vault
+* Find the line that looks like this: 
+  ```
+  ==star_acceptance_habitat_sh.cacert==  
+  ```
+* Now copy everything below that line starting with 
+  ```
+  -----BEGIN CERTIFICATE-----
+  ```
+  to
+  ```
+  -----END CERTIFICATE-----
+  ```
+* Head back to your cloud-environments repo on your workstation and create a new file
+  ```
+    $ vim ssl_cert_chain
+  ```
+* Now paste what you just copied into that file, save, and close.
+
+
+## Spin things up with Terraform
