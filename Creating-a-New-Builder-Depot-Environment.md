@@ -141,3 +141,9 @@ One more key pair to go!
 * Place the downloaded file in ~/.aws
 
 ## Spin things up with Terraform
+
+* Run this in your cloud-environments repo
+  ```
+    $ make init
+  ```
+
