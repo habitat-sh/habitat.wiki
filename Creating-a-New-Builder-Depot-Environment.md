@@ -142,8 +142,28 @@ One more key pair to go!
 
 ## Spin things up with Terraform
 
-* Run this in your cloud-environments repo
+* First, you'll need to copy the builder-acceptance directory to a new one for your new environment
   ```
-    $ make init
+    $ cp -a builder-acceptance new-builder-place
+  ```
+* Then head into that directory
+  ```
+    $ cd new-builder-place
+  ```
+* Open up default.tf
+  ```
+    $ vim default.tf
+  ```
+* And find the line that looks like this:
+  ```
+  module "builder_environment" {
+  ```
+* This is the builder_environment resource.  In this resource, find the line that looks like this
+  ```
+  env                    = "acceptance"
+  ```
+* And change it to something like this:
+  ```
+  env                    = "new-builder-place"
   ```
 
