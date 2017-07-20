@@ -7,7 +7,6 @@ Let's use Terraform to spin up a new acceptance environment!
 * Access to the Habitat AWS account (talk to the Chef help desk)
 * IAM account on the AWS account (talk to a current Habitat team member and ask them to create an IAM account on the Habitat AWS account for you)
 * [AWS command line](https://aws.amazon.com/cli/)
-* Fastly access (talk to Jamie)
 
 # Set up
 * Install [Terraform 0.9.x](https://www.terraform.io/downloads.html) to your local machine
@@ -156,7 +155,31 @@ One more key pair to go!
   ```
     $ vim default.tf
   ```
-* And find the line that looks like this:
+* Comment out these lines:
+  ```
+  terraform {
+    backend "s3" {
+      bucket  = "habitat-terraform-state"
+      key     = "builder-acceptance/terraform.tfstate"
+      region  = "us-west-2"
+      profile = "habitat"
+    }
+  }
+  ```
+* After commenting out, these should look like this:
+  ```
+  /*
+  terraform {
+    backend "s3" {
+      bucket  = "habitat-terraform-state"
+      key     = "builder-acceptance/terraform.tfstate"
+      region  = "us-west-2"
+      profile = "habitat"
+    }
+  }
+  */
+  ```
+* Then find the line that looks like this:
   ```
   module "builder_environment" {
   ```
@@ -187,4 +210,8 @@ One more key pair to go!
 * Run 
   ```
     $ terraform init
+  ```
+* Now run
+  ```
+    $ terraform plan
   ```
