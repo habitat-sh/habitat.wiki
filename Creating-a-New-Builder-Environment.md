@@ -52,7 +52,7 @@ Let's use Terraform to spin up a new acceptance environment!
 * Now head back to your workstation
 * Run this command
   ```
-    $ aws configure
+    $ aws configure --profile habitat
   ```
 * Fill in these values when prompted
   * AWS Access Key ID (which you just created)
