@@ -215,3 +215,7 @@ One more key pair to go!
   ```
     $ terraform plan
   ```
+* Then run
+  ```
+    $ terraform apply
+  ```
