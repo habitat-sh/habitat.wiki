@@ -142,6 +142,8 @@ One more key pair to go!
 
 ## Spin things up with Terraform
 
+### Setting up your Terraform config
+
 * First, you'll need to copy the builder-acceptance directory to a new one for your new environment
   ```
     $ cp -a builder-acceptance new-builder-place
@@ -166,4 +168,23 @@ One more key pair to go!
   ```
   env                    = "new-builder-place"
   ```
+* Save and close that file
+* Now, you need to create a file with values for some of the variables used in the terraform config.  Create this file:
+  ```
+    $ vim terraform.tfvars
+  ```
+* And then add this content:
+  ```
+  connection_public_key = "~/.aws/habitat-srv-admin.pub"
+  connection_private_key = "~/.aws/habitat-srv-admin"
+  ssl_cert_chain = "../ssl_cert_chain"
+  ssl_certificate = "../ssl_certificate"
+  ssl_private_key = "../ssl_private_key"
+  ```
 
+### Spinning things up
+
+* Run 
+  ```
+    $ terraform init
+  ```
