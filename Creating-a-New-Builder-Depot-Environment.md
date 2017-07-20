@@ -83,7 +83,7 @@ Let's use Terraform to spin up a new acceptance environment!
   ```
     $ vim ssl_private_key
   ```
-* Now paste what you just copied into that file, save, and close.
+* Now paste what you just copied into that file, save, and close. (Make sure that "-----BEGIN PRIVATE KEY-----" and "----END PRIVATE KEY-----" are on separate lines!)
 
 ## ssl_certificate
 * Now head back to the "*.acceptance.habitat.sh SSL Cert" in the team Habitat vault
@@ -103,7 +103,7 @@ Let's use Terraform to spin up a new acceptance environment!
   ```
     $ vim ssl_certificate
   ```
-* Now paste what you just copied into that file, save, and close.
+* Now paste what you just copied into that file, save, and close. (Make sure that "-----BEGIN CERTIFICATE-----" and "----END CERTIFICATE-----" are on separate lines!) 
 ## ssl_cert_chain
 * Now head back to the "*.acceptance.habitat.sh SSL Cert" in the team Habitat vault
 * Find the line that looks like this: 
@@ -122,7 +122,7 @@ Let's use Terraform to spin up a new acceptance environment!
   ```
     $ vim ssl_cert_chain
   ```
-* Now paste what you just copied into that file, save, and close.
+* Now paste what you just copied into that file, save, and close.  (Make sure that "-----BEGIN CERTIFICATE-----" and "----END CERTIFICATE-----" are on separate lines!) 
 
 ## Set up habitat-srv-admin key pair
 
