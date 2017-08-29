@@ -9,6 +9,11 @@
   ```bash
   $ git checkout -b 'new-release-plan'
   ```
+  or
+  ```bash
+  (in the case that you're using extended git functionality)
+  $ git pr <pr_number>
+  ```
 * Get the order of reverse dependencies of the core plan you wish to release
   ```bash
   $ find . -name plan.sh | bin/build-dependent-order.rb core/go
