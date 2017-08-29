@@ -14,6 +14,8 @@
   (in the case that you're using extended git functionality)
   $ git pr <pr_number>
   ```
+**Warning:** If no PR currently exists for the new release: Open up the plan.sh file in the core-plan you wish to release - bump the version number, update the SHAsum, commit that change and Open a PR with the change before continuing. We should never release new versions of packages without a PR attached to such a change.
+
 * Get the order of reverse dependencies of the core plan you wish to release
   ```bash
   $ find . -name plan.sh | bin/build-dependent-order.rb core/go
@@ -33,7 +35,6 @@
   $ shellcheck --shell=bash --exclude=SC1090,SC1091,SC2034,SC2039,SC2148,SC2153,SC2154,SC2140 go/hooks/*
   $ pre-commit run --files go/*
   ```
-* Open up the plan.sh file in the core-plan you wish to do a new release of - bump the version number and commit that change.
 * Enter the studio at the root of the core-plans repo
   ```bash
   $ cd core-plans
@@ -56,7 +57,7 @@
   ```bash
   $ hab pkg upload results/my_new_build.hart
   ```
-* Optionally upload the new built packages and promote them to stable
+* Optionally upload the newly built packages and promote them to stable
   ```bash
   $ hab pkg upload results/my_new_build.hart -c stable
   ```
