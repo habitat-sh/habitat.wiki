@@ -14,7 +14,7 @@
   (in the case that you're using extended git functionality)
   $ git pr <pr_number>
   ```
-**Warning:** If no PR currently exists for the new release: Open up the plan.sh file in the core-plan you wish to release - bump the version number, update the SHAsum, commit that change and Open a PR with the change before continuing. We should never release new versions of packages without a PR attached to such a change.
+**Warning:** If no PR currently exists for the new release - Open up the plan.sh file in the core-plan you wish to release - bump the version number, update the SHAsum, commit that change and Open a PR with the change before continuing. We should never release new versions of packages without a PR attached to such a change.
 
 * Get the order of reverse dependencies of the core plan you wish to release
   ```bash
