@@ -28,7 +28,7 @@
   core/shield-agent ./shield-agent
   core/nats-top ./nats-top
   ```
-* Run the standard ShellCheck and Pre-commit checks for the package youre planning to release and correct any errors
+* Run the standard [ShellCheck](https://github.com/koalaman/shellcheck) and Pre-commit checks for the package youre planning to release and correct any errors
   ```
   $ shellcheck --shell=bash --exclude=SC1090,SC1091,SC2034,SC2039,SC2148,SC2153,SC2154,SC2140 go/hooks/*
   $ pre-commit run --files go/*
