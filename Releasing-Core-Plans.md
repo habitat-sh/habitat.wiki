@@ -63,7 +63,7 @@
 * Otherwise, when you first upload the build, it will be in the unstable branch.  Vet the build if necessary.
 * Promote the build to stable
   ```bash
-  $ hab pkg promote core/your_package/version/release
+  $ hab pkg promote core/your_package/version/release stable
   ```
 * Open a new pull request on core-plans with the incremented version number in your-plan/plan.sh
 * And you should be done!
