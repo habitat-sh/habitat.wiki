@@ -33,6 +33,7 @@
   $ shellcheck --shell=bash --exclude=SC1090,SC1091,SC2034,SC2039,SC2148,SC2153,SC2154,SC2140 go/hooks/*
   $ pre-commit run --files go/*
   ```
+* Open up the plan.sh file in the core-plan you wish to do a new release of - bump the version number and commit that change.
 * Enter the studio at the root of the core-plans repo
   ```bash
   $ cd core-plans
@@ -64,5 +65,6 @@
   ```bash
   $ hab pkg promote core/your_package/version/release
   ```
+* Open a new pull request on core-plans with the incremented version number in your-plan/plan.sh
 * And you should be done!
 
