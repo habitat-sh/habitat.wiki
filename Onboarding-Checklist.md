@@ -7,7 +7,7 @@ Welcome to the Habitat team!
 - [ ] Create account on Habitat Community Slack: http://slack.habitat.sh/
 - [ ] Get invite from a team member to join [#standup](https://habitat-sh.slack.com/messages/standup)
 - [ ] Join [#general](https://habitat-sh.slack.com/messages/general) [#notifications](https://habitat-sh.slack.com/messages/notifications) [#documentation](https://habitat-sh.slack.com/messages/documentation)
-- [ ] Get added to @core-maintainers list
+- [ ] [Get added to @core-maintainers list](https://habitat-sh.slack.com/customize/slackbot)
 ## E-Mail
 - [ ] Get added to `humans@habitat.sh` mailing list.
 # Calendar Events
