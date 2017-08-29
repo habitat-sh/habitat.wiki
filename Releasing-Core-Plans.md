@@ -1,36 +1,60 @@
+**Note**: This rebuild process doesn't take Builder into account. It also does not cover a full manual universe rebuild at this time.
+
 * Make sure you are using the core origin and have the core origin keys (those are in our shared 1password vault - if you don't have access, ask a Habitat core maintainer)
 * If you haven't already, clone the core-plans repo
   ```bash
   $ git@github.com:habitat-sh/core-plans.git
   ```
-* Create a branch
+* Create a branch or switch to the branch containing the PR you want to build
   ```bash
-  $ git checkout -b 'new-release-plan' 
+  $ git checkout -b 'new-release-plan'
   ```
-* Then change directories into the core plan you wish to release
+* Get the order of reverse dependencies of the core plan you wish to release
   ```bash
-  $ cd core-plan-to-release
+  $ find . -name plan.sh | bin/build-dependent-order.rb core/go
+  core/prometheus ./prometheus
+  core/gox ./gox
+  core/shield ./shield
+  core/scaffolding-go ./scaffolding-go
+  core/node_exporter ./node_exporter
+  core/nats-streaming-server ./nats-streaming-server
+  core/gnatsd ./gnatsd
+  core/mongo-tools ./mongo-tools
+  core/shield-agent ./shield-agent
+  core/nats-top ./nats-top
   ```
-* Increment the version number in plan.sh
-* Enter the studio
+* Run the standard ShellCheck and Pre-commit checks for the package youre planning to release
+  ```
+  $ shellcheck --shell=bash --exclude=SC1090,SC1091,SC2034,SC2039,SC2148,SC2153,SC2154,SC2140 go/*
+  $ pre-commit run --files go/*
+  ```
+* Enter the studio at the root of the core-plans repo
   ```bash
+  $ cd core-plans
   $ hab studio enter
   ```
-* Build the package, when that is complete exit the studio
+* Build the package, followed by the reverse dependencies in the order you've received as output from the `build-dependent-order.rb` script.
   ```bash
-  (studio) $ build 
+  (studio) $ build go
+  (studio) $ build prometheus
+  (studio) $ build gox
+  ... etc ... etc ...
   (studio) $ exit
   ```
-* Find your newly built hart in the results directory
+* Find your newly built harts in the results directory
   ```bash
   $ ls results
      my_new_build.hart
   ```
-* Upload that new build to the public depot
+* Upload the newly built packages to the public depot
   ```bash
   $ hab pkg upload results/my_new_build.hart
   ```
-* When you first upload the build, it will be in the unstable branch.  Vet the build if necessary.
+* Optionally upload the new built packages and promote them to stable
+  ```bash
+  $ hab pkg upload results/my_new_build.hart -c stable
+  ```
+* Otherwise, when you first upload the build, it will be in the unstable branch.  Vet the build if necessary.
 * Promote the build to stable
   ```bash
   $ hab pkg promote core/your_package/version/release
