@@ -40,11 +40,11 @@
   $ cd core-plans
   $ hab studio enter
   ```
-* Build the package, followed by the reverse dependencies in the order you've received as output from the `build-dependent-order.rb` script.
+* Build the package, followed by the reverse dependencies in the order you've received as output from the `build-dependent-order.rb` script and aggregate the depot upload messages for each one.
   ```bash
-  (studio) $ build go
-  (studio) $ build prometheus
-  (studio) $ build gox
+  (studio) $ build go && bin/depot-upload-message.sh
+  (studio) $ build prometheus && bin/depot-upload-message.sh
+  (studio) $ build gox && bin/depot-upload-message.sh
   ... etc ... etc ...
   (studio) $ exit
   ```
@@ -66,6 +66,6 @@
   ```bash
   $ hab pkg promote core/your_package/version/release stable
   ```
-* Open a new pull request on core-plans with the incremented version number in your-plan/plan.sh
+* Finally post the aggregated depot upload messages as a comment to the PR, grab yourself an obligatory dank meme, and merge to master.
 * And you should be done!
 
