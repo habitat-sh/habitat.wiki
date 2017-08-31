@@ -27,7 +27,19 @@ During your on-call rotation, it is expected that you won’t have the same focu
 ### Handing off coverage when you're on call
 
 If you'll be unavailable during a portion of your on-call duty, hand off coverage to another member of the team by setting up a PagerDuty override. [See the PagerDuty docs](https://support.pagerduty.com/v1/docs/editing-schedules#section-create-and-delete-overrides) for instructions on how to do that. 
- 
+
+## SSH access to prod/acceptance nodes
+
+You will need access to the 1Password shared vault (if you do not have this, ask a core team member) and to the Habitat AWS account (should be through an icon in okta - if you don't have this ask the Chef internal help desk)
+
+Copy the "habitat-srv-admin" key from the shared vault.  I always put mine in my ~/.aws directory on my workstation.
+
+Use that key to ssh into the prod or acceptance node you wish to.
+
+```bash
+$ ssh -i ~/.aws/habitat-srv-admin ubuntu@node_public_ip_address
+```
+
 ## Current state of Production
 
 Each of the builder services runs in its own AWS instance. You can find these instances by logging in to the Habitat AWS portal. If you do not already have access, ask #helpdesk to add the Habitat AWS Portal app to your OKTA dashboard.  Make sure to add the `X-Environment` column to the search results and search for instances in the `live` environment.
