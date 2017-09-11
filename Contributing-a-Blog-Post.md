@@ -108,4 +108,4 @@ You can use the sass-convert command to automatically fix most cases.
 == View your site at "http://localhost:4567", "http://127.0.0.1:4567"
 == Inspect your site configuration at "http://localhost:4567/__middleman", "http://127.0.0.1:4567/__middleman"
 ```
-
+Once you've verified that everything looks and reads how you want it to, you're ready to open your Pull Request!
