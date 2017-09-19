@@ -42,9 +42,9 @@
   ```
 * Build the package, followed by the reverse dependencies in the order you've received as output from the `build-dependent-order.rb` script and aggregate the depot upload messages for each one.
   ```bash
-  (studio) $ build go && bin/depot-upload-message.sh 1> uploads.log
-  (studio) $ build prometheus && bin/depot-upload-message.sh 1> uploads.log
-  (studio) $ build gox && bin/depot-upload-message.sh 1> uploads.log
+  (studio) $ build go && bin/depot-upload-message.sh > uploads.log
+  (studio) $ build prometheus && bin/depot-upload-message.sh >> uploads.log
+  (studio) $ build gox && bin/depot-upload-message.sh >> uploads.log
   ... etc ... etc ...
   (studio) $ exit
   ```
