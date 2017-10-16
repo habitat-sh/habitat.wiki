@@ -24,12 +24,13 @@ This file is the canonical source for how the Habitat project is maintained.
 * Has universal veto power
 * There can be only one
 
-## Lieutenant
+## Owner
 
-* Each component in the project may have at most one Lieutenant
+* Each component in the project may have one or or Owners
 * Provides guidance on future direction for their component
 * Resolves disputes within their component
 * Has localized veto power
+* An Owner must approve changes to the component they own
 * Plus all the responsibilities of a Maintainer
 
 ## Maintainer
