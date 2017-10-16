@@ -123,14 +123,14 @@ circumstances.
   component
 * Receive an absolute majority of existing Maintainers and Lieutenants for your
   component via :+1:s on the pull request
-* No veto from the component Lieutenant
+* No veto from the component Owner
 * No veto from the current Project Lead
 
-## Lieutenant
+## Owner
 
-* Issue a pull request to the MAINTAINERS file making yourself the Lieutenant
-* Be willing to perform the duties of a Lieutenant
-* Receive an absolute majority of existing Lieutenants via :+1:s on the pull
+* Issue a pull request to the CODEOWNERS file making yourself the Owner
+* Be willing to perform the duties of am Owner
+* Receive an absolute majority of existing Owners via :+1:s on the pull
   request
 * No veto from the current Project Lead
 
@@ -138,17 +138,17 @@ circumstances.
 
 * Issue a pull request to the MAINTAINERS file making yourself the Project Lead
 * Be willing to perform the duties of the Project Lead
-* Receive an absolute majority of existing Lieutenants via :+1:s on the pull
+* Receive an absolute majority of existing Owner via :+1:s on the pull
   request
 * No veto from Chef Software, Inc., as held by their current Chief Executive
   Officer.
 
-# Removing a Maintainer, Lieutenant or Project Lead
+# Removing a Maintainer, Owner or Project Lead
 
-If a Maintainer, Lieutenant, or Project Lead consistently fails to maintain
+If a Maintainer, Owner, or Project Lead consistently fails to maintain
 their responsibilities or becomes disruptive, they can be removed by:
 
-* Issue a pull request removing them from the MAINTAINERS file
+* Issue a pull request removing them from the MAINTAINERS/CODEOWNERS file
 * Receive an absolute majority of existing Lieutenants via :+1:s on the pull
   request
 * No veto from the current Project Lead
@@ -160,17 +160,17 @@ OR
 
 # How to add a component
 
-* Issue a pull request to the MAINTAINERS file describing the component, and
+* Issue a pull request to the CODEOWNERS file describing the component, and
   making yourself Lieutenant
-* Be willing to perform the duties of a Lieutenant
-* Receive an absolute majority of existing Lieutenants via :+1:s on the pull
+* Be willing to perform the duties of a Owner
+* Receive an absolute majority of existing Owner via :+1:s on the pull
   request
 * No veto from the current Project Lead
 
 # How to change the rules by which the project is maintained
 
 * Issue a pull request to this file.
-* Receive an absolute majority of existing Lieutenants from the Habitat
+* Receive an absolute majority of existing Owners from the Habitat
   repository MAINTAINERS file via :+1:s on the pull request
 * No veto from the current Project Lead
 
