@@ -158,6 +158,22 @@ OR
 * Issue a pull request removing them from the MAINTAINERS file
 * The current Project Lead unilaterally decides to merge pull request
 
+# Active/Inactive Maintainer Rotation
+We know  that maintaining open source software might not be your daily gig. Which at times means that you'll simply be too busy to triage issues, or comment on PRs. That being said we do have an expectation of activity for Owners and maintainers, but we want to include a safety net for folks that might need to bow out and return as time permits. As such the Habitat project has implemented a concept of Active and Inactive maintainers. If an Active maintainer goes a month without interacting with the project or other maintainers (PRs Comments/Code, Issue Triage/Comments, Slack Interaction, etc.) the maintainer will be be rotated from Active status to Inactive and will lose their project/repo permissions. 
+
+Should you return to Activity, you'll simply want to Open a PR against the MAINTAINERS.md to rotate yourself back into the Active maintainer list (subject to all the same governance and process as being added initially). At this point an active maintainer can restore your permissions to the repository.
+
+In the case of being an Owner and not simply a maintainer, your Ownership of a component will be revoked, and you'll be added to the list of Inactive Maintainers. In order to restore your Ownership status you'll need to Open a PR against both the CODEOWNERS and MAINTAINERS files (subject to all the same governance and process as being added initially) to return yourself to active status.
+
+## Active
+* You have all of the previously identified rights and responsibilities of a maintainer. This includes your merge permissions, tagging permissions, systems access etc.
+* You are listed as an Active maintainer
+
+## Inactive
+* You will be added to the Inactive maintainers list.
+* Your repo/system permissions and responsibilities are suspended.
+* If you are an owner, you will be removed from CODEOWNERS and added to the inactive maintainer list.
+
 # How to add a component
 
 * Issue a pull request to the CODEOWNERS file describing the component, and
