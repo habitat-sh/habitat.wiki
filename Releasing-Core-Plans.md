@@ -23,7 +23,7 @@
 * Copy the number after "bldr-" - this is your job group id
 * Head back to your terminal and run this command:
   ```bash
-  $ hab bldr job promote <job_group_id>
+  $ hab bldr job promote <job_group_id> stable
   ```
 * And you should be done!
 
