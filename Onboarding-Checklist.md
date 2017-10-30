@@ -13,7 +13,6 @@ Welcome to the Habitat team!
 # Calendar Events
 Have a team member invite you to the following:
 - [ ] Habitat Standup
-- [ ] Habitat Release Hangout (Recurring)
 - [ ] Habitat Demo (Recurring
 - [ ] Habitat Retro (Recurring)
 # Shared Secrets
