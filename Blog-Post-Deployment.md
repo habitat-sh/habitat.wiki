@@ -1,5 +1,5 @@
 1) Blog post writer writes blog post (see [the www readme for details on format, etc](https://github.com/habitat-sh/habitat/blob/master/www/README.md))
-2) Blog post write submits a pull request with the new blog post
+2) Blog post writer submits a pull request with the new blog post
 3) If the blog post writer is a member of the core team, they should immediately comment @acceptance approve in the PR to deploy the post to acceptance
 4) If the blog post writer is not a member of the core team, they should request a core team member deploy it to acceptance
 5) The blog post writer should post a link to the post on acceptance in the PR
