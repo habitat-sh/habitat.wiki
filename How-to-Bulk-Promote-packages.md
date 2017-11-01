@@ -1,6 +1,17 @@
 DON'T use the 'hab bldr job promote' command if there are any packages (eg, non-core) packages that should not be promoted.
 
 DO THIS INSTEAD:
+
+Get your job group id:
+
+Check out the builder output for the most recent build for your package on https://bldr.habitat.sh/#/origins/core/packages
+
+Look for this line (the number will vary)
+  ```bash
+    hab-studio: Exported: HAB_BLDR_CHANNEL=bldr-832040326113607680
+  ```
+Copy the number after "bldr-" - this is your job group id
+
 Get the list of successfully built packages by issuing an API command and filtering it into a package list - Example below:
 
 ```
