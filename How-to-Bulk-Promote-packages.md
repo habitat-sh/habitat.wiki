@@ -22,7 +22,7 @@ Check the 'promote_idents' file to make sure it looks sane.  Remove anything fro
 Eg - DON'T promote hab or sup if you're not sure they should be promoted
 
 Then, go to the bulk promote tool dir (in the habitat repo - /tools/bulk_promote
-Make sure HAB_BLDR_URL and HAB_AUTH_TOKEN are set appropriately
+Make sure HAB_BLDR_URL and HAB_AUTH_TOKEN are set appropriately (For prod, HAB_BLDR_URL should be "https://bldr.habitat.sh" and HAB_AUTH_TOKEN should be set to a github token on your own github account (the one you use to sign into prod builder) - the token needs to have repo and user access.
 
 Then run the tool:
 ```
