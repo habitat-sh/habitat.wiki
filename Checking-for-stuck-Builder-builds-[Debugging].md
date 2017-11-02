@@ -1,4 +1,4 @@
-This is a debugging node.
+This is a debugging note.
 
 If you suspect a build group is stuck (symptoms: cannot kick off new builds of that packages), here's a way to check it via the DB.
 
