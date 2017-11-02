@@ -26,5 +26,5 @@ Make sure HAB_BLDR_URL and HAB_AUTH_TOKEN are set appropriately (For prod, HAB_B
 
 Then run the tool:
 ```
-./bulk_promote.sh <promote idents file> <channel>
+./promote.sh <promote idents file> <channel>
 ```
