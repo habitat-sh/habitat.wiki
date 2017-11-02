@@ -9,7 +9,7 @@ set search_path to shard_0;
 select * from groups order by created_at desc;
 ```
 
-Now you should be able to hopefully spot what groups are in a 'Dispatching' state - if you see your package in the group list, then make a node of the owner_id and proceed to the next step.
+Now you should be able to hopefully spot what groups are in a 'Dispatching' state - if you see your package in the group list, then make a note of the owner_id and proceed to the next step.
 
 ```
 select project_name, project_state, updated_at from group_projects where owner_id = '<owner id>'
