@@ -46,10 +46,21 @@ This file is the canonical source for how the Habitat project is maintained.
 * Committed to 100% tests passing for your component
 * Has full commit/merge access to the relevant repositories
 
-## [Triage Process]()
+## [Triage Process](#triage-process)
 Currently any member of the Core-Maintainers group on github can triage an issue in any of the habitat-sh organization repositories. A maintainer may assign any tags they wish at any time they please. Typically when a core maintainer triages an issue they will tag it with at least an "Area" tag and a "Category" tag (for a full list of tags and their definitions you can check out our wiki entry on the subject). Ideally we prefer the maintainer to also tag the issue with an "Effort" tag so as to maximize accessibility for external contributions. "Language" tags and "Status" tags are both fairly optional and exist again to lower the barrier to entry for new contributors. Since we're using Github projects for a majority of our prioritized issues, community members and users should be able to track the status of prioritized issues on the project board. Basically, the process for applying these tags is at the discretion of the core maintainers. Maintainers are encouraged to make triage a regular part of their process and apply these tags to all issues as they have time.
 
-A final note on our triage process is about milestones. Currently the Habitat project uses milestones as buckets for sorting our triaged issues. Any issues that get added into the "Accepted Minor" milestone will be transferred to the Core Engineering backlog at a later date. Any issues in the "Help Wanted" milestone are issues that we would happily merge but that are unlikely to get prioritized by the core engineering team. Now that doesn't mean those issues will never get prioritization, they will be revisited at regular intervals, they are just typically features that don't align directly with our product roadmap. The accepted-major issues are issues that we intend to build but that we know in advance will have breaking changes for our users. Those issues will be revisited and likely moved off to other milestones at later dates but will stay in that milestone until an appropriate time for implementation can be determined.
+## Milestones
+A final note on our triage process is about milestones. Currently the Habitat project uses milestones as buckets for sorting our triaged issues. An important note on this process. Features and bugs can move between these milestones. As the project grows, changes, and we receive feedback, things will definitely be re-prioritized which means potentially having items shift between buckets. If you have bugs or features you really want to see in an upcoming release, we would love to have you contribute PRs for those things! You can find all of our "Help Wanted" issues for Habitat on the GitHub Issue Tracker!
+
+  - **Accepted Major**  
+  The "Accepted Major" milestone should be pretty straightforward. Issues triaged into this category are features with breaking changes or with a very large scope. A change too drastic to include in a minor release.
+
+  - **Accepted Minor**
+  Our "Accepted Minor" milestone is the bucket for work that our Core Engineering team intends to implement or resolve. If an issue gets shoveled into this category, it means that it's work we intend to take on ourselves (though, of course, we're always happy to have PRs from the community for features or bugs in this bucket). Any issues that get added into the "Accepted Minor" milestone will be transferred to the Core Engineering backlog at a later date.
+
+  - **Help Wanted**
+The final milestone is "Help Wanted" which covers issues or feature requests that we definitely want to implement, but might be at a lower priority than issues and bugs in the other two milestones. Issues in this category are likely to be great opportunities for community members to contribute to the codebase. The "Help Wanted" milestone is where we really want to encourage community development focused efforts.
+
 
 ## Public Project Triage
 
