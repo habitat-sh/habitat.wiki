@@ -1,7 +1,7 @@
 ## Chat Apps
 
 ### Slack
-The team currently operates using Slack as a primary means of async communication. The habitat slack team is a free-tier slack workspace that community members can register for at https://slack.habitat.sh .We run a lightweight app in heroku to enable community members to register for the slack team in as low-friction a way as possible.
+The team currently operates using Slack as a primary means of async communication. The habitat slack team is a free-tier slack workspace that community members can register for at https://slack.habitat.sh . We run a lightweight app in heroku to enable community members to register for the slack team in as low-friction a way as possible.
 
 Once registered user's can sign into the slack team at https://habitat-sh.slack.com 
 
