@@ -1,4 +1,4 @@
-# Chat Apps
+## Chat Apps
 
 ### Slack
 The team currently operates using Slack as a primary means of async communication. The habitat slack team is a free-tier slack workspace that community members can register for at https://slack.habitat.sh .We run a lightweight app in heroku to enable community members to register for the slack team in as low-friction a way as possible.
@@ -12,7 +12,21 @@ Users can register for the Habitat Discord server at this permalink https://disc
 
 Once registered, the team will be available in the native and web discord clients from any login location.
 
-# Forums
+## Video Conferencing/Streaming
+
+### Zoom
+Our primary means of private communication is with Zoom. Team standup's and video conference calls are typically run through zoom unless there is some alternative requirement for that call that zoom doesn't meet.
+
+### Youtube/Twitch
+Our public live-streams for Issue Triage and Demos are usually run through either YouTube or Twitch and frequently both. We'd love to make these events more accessible and easier for the core team and maintainers to use these tools at their leisure. 
+
+**Twitch**  
+https://go.twitch.tv/habitatsh
+
+**YouTube**  
+https://www.youtube.com/channel/UC0wJZeP2dfPZaDUPgvpVpSg
+
+## Forums
 
 ### Discourse
 More will follow here shortly.
