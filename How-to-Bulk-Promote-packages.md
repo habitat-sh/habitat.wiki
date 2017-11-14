@@ -15,7 +15,7 @@ Copy the number after "bldr-" - this is your job group id
 Get the list of successfully built packages by issuing an API command and filtering it into a package list - Example below:
 
 ```
-curl https://bldr.habitat.sh/v1/depot/pkgs/schedule/<group id> -h "Authorization:Bearer:${HAB_AUTH_TOKEN}" | jq '.projects[] | select(.state == "Success") | {ident} | .ident | values' | tr -d '"' > promote_idents
+curl https://bldr.habitat.sh/v1/depot/pkgs/schedule/<group id> -H "Authorization:Bearer:${HAB_AUTH_TOKEN}" | jq '.projects[] | select(.state == "Success") | {ident} | .ident | values' | tr -d '"' > promote_idents
 ```
 
 Check the 'promote_idents' file to make sure it looks sane.  Remove anything from it you don't want promoted -
