@@ -46,29 +46,29 @@ Each of the builder services runs in its own AWS instance. You can find these in
  
 ## Current state of Acceptance:
 
-The acceptance environment should now closely mirror the live environment with the exception that it may be running newer service releases. Use the AWS portal as described above to locate the acceptance environment builder service instances.
+The acceptance environment closely mirrors the live environment with the exception that it runs newer (the latest 'unstable' channel) service releases. Use the AWS portal as described above to locate the acceptance environment builder service instances. The acceptance environment also runs fewer build workers than the production environment.
 
 ## Troubleshooting:
  
-Historically, trouble in production can be resolved by restarting services. However, we recently completely revamped all the builder services at the end of May 2017. So for the next few months (I'm writing this on the last day of May..."hi future team!"), we can enjoy a sort of pioneering phase where we learn what new problems our clever new code shall reveal to us. Here are some generic pointers for exploring the status of prduction.
+Historically, trouble in production can be resolved by restarting services. However, it should not necessarily be a first resort - at least in production, services should rarely need to be restarted manually, and ideally should only be done if there is some evidence from reading the logs that a restart may be called for. Here are some generic pointers for exploring the status of production.
 
 ### Reading logs
 
-You can read the supervisor output on any of the service instances by running `journalctl -fu hab-sup`. If you find yourself needing to read production logs, the `-fu` should roll quite naturally off the finger tips.
+You can read the supervisor output on any of the service instances by running `journalctl -fu hab-sup`. If you find yourself needing to read production logs, the `-fu` should roll quite naturally off the finger tips. If there is a specific timeframe when a problem occurred, it is sometimes useful to get the logs from that specific time (UTC) - for example `journalctl --since '2017-11-13 10:00:00' -u hab-sup | more` will show logs from the specified time.
 
 ### Restarting services
 
-Most instances just run a single service but there are a couple that run two. Running `systemctl restart hab-sup` will restart the supervisor itself and therefore all services it runs. You may of course run `sudo hab sup stop [service ident]` and `start` to restart individual services. Run `sudo hab sup status` to determine which services are loaded and what state each service is in.
+Most instances just run a single service but there are a couple that run two (or more). Running `systemctl restart hab-sup` will restart the supervisor itself and therefore all services it runs. You may of course run `sudo hab sup stop [service ident]` and `start` to restart individual services. Run `sudo hab sup status` to determine which services are loaded and what state each service is in.
 
 Here is a brief synopsis of the builder services:
 
 * `api` - acts as the REST API gateway
+* `api-proxy` - is the NGINX front end for the REST API
 * `sessionsrv` - manages api authentication and also stores information related to individual accounts. If website authentication is not working or if "My Origins" shows up empty, chances are you need to restart this service.
 * `originsrv` - Manages the "depot" data. If package searches is broken, restart this service.
 * `router` - this is the hub that routes requests to the appropriate service. If things appear broken and restarting individual services do not resolve site errors, try restarting this service.
 * `datastore` - Runs the postgres database. Typically this service does not need restarting unless the logs indicate that it is throwing errors. Be aware that sometimes stopping this service does not clean up well and you may need to clean up some lock files before starting. If that is the case, error messages should state which lock files are causing issues.
-* `scheduler`- Manages package builds. If clicking on the `Request new Build` button does nothing, try restarting this service.
-* `jobsrv` - Handles build jobs. If you have clicked on the `Request a Build` button and get a popup message that the build was accepted but the build output is never displayed, you may need to restart this service.
+* `jobsrv` - Handles build jobs. If you have clicked on the `Request a Build` button does nothing, or you get a popup message that the build was accepted but the build output is never displayed, you may need to restart this service. If package uploads fail, this service may also need to be restarted (since it manages a pre-check for packages to make sure there are no circular dependencies being introduced). 
 
 ### Querying the database
 
@@ -80,7 +80,7 @@ Note that while postgres is running as a habitat service and `hab pkg exec` can 
 
 Each of the builder services occupy their own database. `\l` will list all databases and you can connect to one using `\c <database name>`.
 
-Most of the databases are sharded, so you cannot simply start querying tables until you set your `SEARCH_PATH` to a shard. This can be potentially challenging. You need to know which shard has the data you are interested in. You navigate to a shard using `SET SEARCH_PATH TO shard_<number>;`. `\dn` will list all shards and can be helpful in determining if your database is sharded at all. If it is not, you just need to navigate to `shard_0`. Once set, you can run queries and also use `\dt` to list tables.
+Most of the databases are sharded (key exception: jobsrv), so you cannot simply start querying tables until you set your `SEARCH_PATH` to a shard. This can be potentially challenging. You need to know which shard has the data you are interested in. You navigate to a shard using `SET SEARCH_PATH TO shard_<number>;`. `\dn` will list all shards and can be helpful in determining if your database is sharded at all. If it is not, you just need to navigate to `shard_0`. Once set, you can run queries and also use `\dt` to list tables.
 
 In the event that you need to run a query accross all shards, you can run something like this:
 
@@ -96,15 +96,7 @@ HINT: If querying the `builder_originsrv` database. All data related to the `cor
 
 ### Deploying code
 
-If you are in a position where you need to deploy a fix, the builder services (assuming they are up) makes this easy. Once your fix is merged to master, you simply need to `Request new build` from the package details page in the depot. You need to be a member of the core origin in order to do this. Once that is done, the supervisor on the builder-origisrv node will update itself.
-
-Currently there is a bug where a deployment may lead to the need to restart other services. If you are unsure which, its best to simply restart the following:
-
-* sessionsrv
-* originsrv
-* router
-* scheduler
-* jobsrv
+If you are in a position where you need to deploy a fix, the builder services (assuming they are up) makes this easy. Once your fix is merged to master, a build hook will kick in and automatically re-build the packages that need to be updated.  Those 'unstable' packages will be picked up and installed automatically on the acceptance environment. Once the fix is validated on acceptance, those packages can be promoted to stable via the hab cli - `hab pkg promote` or `hab bldr job promote` commands.
  
 ## The Sentinel bot
  
