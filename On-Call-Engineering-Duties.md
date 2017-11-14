@@ -7,6 +7,7 @@ The Habitat team owns and operates our own services.  We are responsible for the
 * Access to the habitat team [1Password Shared vault](https://team-habitat.1password.com)
 * Access to [PagerDuty](https://opscode.pagerduty.com) - ask #helpdesk if you need an account
 * Access to [Datadog](https://app.datadoghq.com)
+* Access to [Sumologic](https://service.us2.sumologic.com)
 * Access to [Pingdom](https://my.pingdom.com) (creds in Chef LastPass) - Pingdom currenty monitors - https://willem.habitat.sh/v1/depot/origins/core
 * Ability to ssh to our production environment (see below)
 * Basic familiarity with the services we run and how they are running (detailed below)
