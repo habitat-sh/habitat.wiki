@@ -15,7 +15,13 @@ The Habitat team owns and operates our own services.  We are responsible for the
 * Access to the Habitat AWS console (via Okta - you may need Helpdesk to grant access)
 * Ability to ssh to our production environment (see below)
 * Basic familiarity with the services we run and how they are running (detailed below)
- 
+
+## Additional items
+
+You may occasionally need to access these:
+* Access to the Builder Github Application: https://github.com/organizations/habitat-sh/settings/apps/habitat-builder
+* Access to Web Hooks: https://github.com/habitat-sh/habitat/settings/hooks
+
 ## Responsibilities
  
 * Available to respond to PagerDuty alerts (if you are going to be away from a computer for an extended period, you are responsible for getting someone to take on call).
