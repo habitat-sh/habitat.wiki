@@ -143,3 +143,21 @@ In order to resolve the problem, ssh into the `production-builder-api-0` node an
 sudo chown -R hab:hab /hab/svc/builder-api-proxy/config
 sudo chown -R hab:hab /hab/svc/builder-api-proxy/var
 ```
+
+### net:route:3 TIMEOUT errors
+
+Occasionally, there can be issues with users not being able to log in or other functions degraded on the front end. Check the syslog on the builder-api node, and look for TIMEOUT errors.  These can indicate that the builder-api-proxy (nginx) is not receiving a response from the builder-api-service.
+
+```
+Nov 16 00:35:46 ip-10-0-0-147 hab[40751]: builder-api.live(O): ERROR:habitat_net::conn: [err: TIMEOUT, msg: net:route:3], Connection recv timeout
+Nov 16 00:35:46 ip-10-0-0-147 hab[40751]: builder-api.live(O): ERROR:iron::iron: Error handling:
+Nov 16 00:35:46 ip-10-0-0-147 hab[40751]: builder-api.live(O): Request {
+Nov 16 00:35:46 ip-10-0-0-147 hab[40751]: builder-api.live(O):     url: Url { generic_url: "http://backend/v1/authenticate/ca363a29d90875123456" }
+Nov 16 00:35:46 ip-10-0-0-147 hab[40751]: builder-api.live(O):     method: Get
+Nov 16 00:35:46 ip-10-0-0-147 hab[40751]: builder-api.live(O):     remote_addr: V4(127.0.0.1:59226)
+Nov 16 00:35:46 ip-10-0-0-147 hab[40751]: builder-api.live(O):     local_addr: V4(0.0.0.0:9636)
+Nov 16 00:35:46 ip-10-0-0-147 hab[40751]: builder-api.live(O): }
+Nov 16 00:35:46 ip-10-0-0-147 hab[40751]: builder-api.live(O): Error was: NetError(code: TIMEOUT msg: "net:route:3")
+```
+
+If this happens, a restart of the hab services (`sudo systemctl restart hab-sup`) on the API node should resolve the issue.
