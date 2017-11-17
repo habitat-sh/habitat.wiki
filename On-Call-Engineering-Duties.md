@@ -58,9 +58,23 @@ The acceptance environment closely mirrors the live environment with the excepti
  
 Historically, trouble in production can be resolved by restarting services. However, it should not necessarily be a first resort - at least in production, services should rarely need to be restarted manually, and ideally should only be done if there is some evidence from reading the logs that a restart may be called for. Here are some generic pointers for exploring the status of production.
 
-### Reading logs
+### Sumologic logs
 
-You can read the supervisor output on any of the service instances by running `journalctl -fu hab-sup`. If you find yourself needing to read production logs, the `-fu` should roll quite naturally off the finger tips. If there is a specific timeframe when a problem occurred, it is sometimes useful to get the logs from that specific time (UTC) - for example `journalctl --since '2017-11-13 10:00:00' -u hab-sup | more` will show logs from the specified time.
+Sumologic currently aggregates logs from the builder API and build worker nodes. The Sumologic logs (and particularly it's Live Tail ability) are invaluable for troubleshooting, and should generally be one of the first places to start the troubleshooting session.
+
+The key Sumologic queries can be found in the `Builder Searches` folder:
+* Live API Errors - 15 min
+* Live API Access
+* Live Workers
+* Acceptance API Errors - 15 min
+* Acceptance API Access
+* Acceptance Workers
+
+Make sure you can run these queries, and also be familiar with the ability to look at a Live Tail session for these queries.
+
+### Supervisor logs (syslog)
+
+You can read the supervisor output on any of the service instances by ssh-ing into a service node, and running `journalctl -fu hab-sup`. If you find yourself needing to read production logs, the `-fu` should roll quite naturally off the finger tips. If there is a specific timeframe when a problem occurred, it is sometimes useful to get the logs from that specific time (UTC) - for example `journalctl --since '2017-11-13 10:00:00' -u hab-sup | more` will show logs from the specified time.
 
 ### Restarting services
 
