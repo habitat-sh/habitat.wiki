@@ -1,7 +1,9 @@
 # An On Call Engineer's guide to Habitat in production or "doing it live"
 
 The Habitat team owns and operates our own services.  We are responsible for their uptime and availability.  To that end, we have a rotating, 72 hour on call period in which each Chef employed team member participates. If you cannot cover your assigned rotation, you are responsible for getting coverage.
- 
+
+***PagerDuty alert? Stay Calm, Check the [Known Issues](#known-issues) section at the end of this doc***
+
 ## What you need before going on call
 
 * Access to the habitat team [1Password Shared vault](https://team-habitat.1password.com)
@@ -41,6 +43,8 @@ Use that key to ssh into the prod or acceptance node you wish to.
 ```bash
 $ ssh -i ~/.aws/habitat-srv-admin ubuntu@node_public_ip_address
 ```
+
+***Pro Tip***: There are a set of scripts in the `tools/ssh_helpers` directory in the habitat repo. You can use these to automatically populate all the production (and acceptance) nodes in your ssh config, and can then simply refer to the node by it's friendly name, e.g.: `ssh production-builder-api-0`.
 
 ## Current state of Production
 
@@ -107,3 +111,21 @@ If you are in a position where you need to deploy a fix, the builder services (a
 * The sentinel configuration files live at `/hab/svc/sentinel`
 * To see what the sentinel service is doing, you can tail the logs with `journalctl -f -u sentinel`
 * If you suspect the sentinel bot is stuck and needs to be restarted, you can run `systemctl restart sentinel`
+
+## Known Issues
+
+### Directory ownership change on builder-api node
+
+The most common issue (particularly in acceptance, but also happens in prod) is a current bug where the directory ownership of some of the builder-api-proxy directories get set to `root`. This causes error 503s, inability to log in, build and other failures (and also results in PagerDuty alerts).  
+
+If this happens, you can confirm by looking at API logs, you will generally see something like:
+```
+2017/11/16 23:35:05 [error] 41385#0: *2262823 open() "/hab/pkgs/core/builder-api-proxy/5988/20171027084253/app/undefined/v1/depot/pkgs/core/scaffolding-ruby/latest" failed (2: No such file or directory), client: 10.0.0.206, server: ip-10-0-0-147, request: "GET /undefined/v1/depot/pkgs/core/scaffolding-ruby/latest HTTP/1.1", host: "bldr.habitat.sh", referrer: "https://bldr.habitat.sh/
+```
+
+In order to resolve the problem, ssh into the `production-builder-api-0` node and run the `./fix-permissions.sh` script that can be found in the home directory. For reference, the script does the following:
+
+```
+sudo chown -R hab:hab /hab/svc/builder-api-proxy/config
+sudo chown -R hab:hab /hab/svc/builder-api-proxy/var
+```
