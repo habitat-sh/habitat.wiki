@@ -12,6 +12,7 @@ The Habitat team owns and operates our own services.  We are responsible for the
 * Access to [Sumologic](https://service.us2.sumologic.com)
 * Access to [StatusPage](https://www.statuspage.io)
 * Access to [Pingdom](https://my.pingdom.com) (creds in Chef LastPass) - Pingdom currenty monitors - https://willem.habitat.sh/v1/depot/origins/core
+* Access to the Habitat AWS console (via Okta - you may need Helpdesk to grant access)
 * Ability to ssh to our production environment (see below)
 * Basic familiarity with the services we run and how they are running (detailed below)
  
