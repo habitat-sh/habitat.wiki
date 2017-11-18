@@ -79,6 +79,60 @@ sudo tail /hab/svc/builder-worker/data/852145961955606528/log_pipe-8521459619556
 
 ## Tracking job state in the Job Server DB 
 
+The Job Server DB is the ultimate 'source of truth' regarding the state of the Builder.
+
+In order to log into the DB, first SSH to the 'production-builder-datastore-0' node.
+Next, do the following steps:
+
+```
+sudo su - hab
+/hab/pkgs/core/postgresql/9.6.1/20170514001355/bin/psql builder_jobsrv
+```
+
+Once in the psql console, issue the following:
+```
+set search_path to shard_0;
+```
+
+Now, from the psql console you can look at groups, group_projects, and jobs.
+
+A *group* is the top level construct that aggregates a set of *group projects*, which define the names of packages to be built, and their states. The builds are specifically identified by *jobs*, which are sent to build workers.
+
+In order to get a quick high level look at the state of groups, you can do the following:
+```
+select * from groups order by created_at desc;
+```
+
+This will give output that looks something like this:
+```
+        id         | group_state |             project_name              |          created_at           |          updated_at
+--------------------+-------------+---------------------------------------+-------------------------------+-------------------------------
+ 853130726943727616 | Complete    | core/hab-pkg-dockerize                | 2017-11-18 01:08:18.850659+00 | 2017-11-18 01:08:18.895481+00
+ 853130456478220288 | Dispatching | core/hab-studio                       | 2017-11-18 01:07:46.609769+00 | 2017-11-18 01:07:46.922309+00
+ 853129731459211264 | Complete    | core/hab-plan-build                   | 2017-11-18 01:06:20.180895+00 | 2017-11-18 01:07:20.331054+00
+ 853129450340171776 | Dispatching | core/hab                              | 2017-11-18 01:05:46.667501+00 | 2017-11-18 01:07:47.127775+0
+```
+
+From this you can see the 'root' group projects (ie, what triggered the initial build), what groups are in a `Dispatching` state (ie, there are still things pending for that build group), and what the group creation and last update time was (which can give an indication of whether the group is making progress).
+
+If you want to look more at a specific group, you can do the following (where owner_id is one of the group ids above)
+
+```
+select * from group_projects where owner_id = '<owner id>';
+```
+
+This will give more information about the state of the individual group projects.  You can also drill down and look at what build jobs have been kicked off for the group by issuing the following command:
+
+```
+select * from jobs where owner_id = '<owner id>';
+```
+
+Each job has a job id, and is assigned to a build worker. Currently, the build worker assigned to build jobs is not persisted outside of a `busy_workers' table. So the best way to identify what worker was assigned to a build is through the Sumologic logs as per the section above. If you want to look at what workers are _currently_ assigned to build jobs, you can do the following:
+
+```
+select * from busy_workers;
+```
+
 ## Common Issues
 
 ### Stalled Builds
