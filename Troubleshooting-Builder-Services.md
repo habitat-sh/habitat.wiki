@@ -54,7 +54,7 @@ us-west-2a
 
 Once you have the friendly name, you can then SSH into that instance (assuming you have your ssh config set up as described in the On Call Engineering Duties) doc.
 
-`ssh production-builder-worker-2`
+`ssh live-builder-worker-2`
 
 and then examine the syslog on the worker:
 
@@ -81,7 +81,7 @@ sudo tail /hab/svc/builder-worker/data/852145961955606528/log_pipe-8521459619556
 
 The Job Server DB is the ultimate 'source of truth' regarding the state of the Builder.
 
-In order to log into the DB, first SSH to the 'production-builder-datastore-0' node.
+In order to log into the DB, first SSH to the 'live-builder-datastore-0' node.
 Next, do the following steps:
 
 ```
@@ -142,7 +142,7 @@ If a build is not getting triggered, the most likely causes are:
 
 * The job server is not getting or responding to build requests. If the job server is in a bad state, the builds will not even get queued. You can check the job server state by checking the syslog (`journalctl -fu hab-sup`). If it looks like there are errors, you can restart the hab services (`sudo systemctl restart hab-sup`). 
 
-* The router is in a bad state.  SSH into the `production-builder-router-0` node and check the syslog. If you see routing errors, the job server AND/OR the origin server may need to be restarted so that the shards can be re-registered.
+* The router is in a bad state.  SSH into the `live-builder-router-0` node and check the syslog. If you see routing errors, the job server AND/OR the origin server may need to be restarted so that the shards can be re-registered.
 
 * There are no build workers available. This is unlikely, and the Datadog dashboard will show a lot of builds in progress if this happens. Either add more build workers, or wait for the build jobs to complete.
 
@@ -173,7 +173,7 @@ done
 
 ### Builds are hanging because of a Worker crash
 
-There is a known issue where the worker can crash (and builds appear hung) because a github .pem file is missing. You can identify if it is a crash by examining the syslog on a builder worker that has a hung job (you will see a callstack with a JWT-related function). Check to see whether there is a pem file in the `/hab/svc/builder-worker/files' folder (you'll have to do a sudo to look at that dir). You can fix this by just running `hab file upload builder-worker.live $(date +%s) builder-github-app.pem` from the `production-builder-datastore-0` node.
+There is a known issue where the worker can crash (and builds appear hung) because a github .pem file is missing. You can identify if it is a crash by examining the syslog on a builder worker that has a hung job (you will see a callstack with a JWT-related function). Check to see whether there is a pem file in the `/hab/svc/builder-worker/files' folder (you'll have to do a sudo to look at that dir). You can fix this by just running `hab file upload builder-worker.live $(date +%s) builder-github-app.pem` from the `live-builder-datastore-0` node.
 
 
 
