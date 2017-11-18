@@ -133,6 +133,10 @@ If you are in a position where you need to deploy a fix, the builder services (a
 * To see what the sentinel service is doing, you can tail the logs with `journalctl -f -u sentinel`
 * If you suspect the sentinel bot is stuck and needs to be restarted, you can run `systemctl restart sentinel`
 
+## Builder issues
+
+For Builder issues, please see: https://github.com/habitat-sh/habitat/wiki/Troubleshooting-Builder-Services
+
 ## Known Issues
 
 ### Directory ownership change on builder-api node
