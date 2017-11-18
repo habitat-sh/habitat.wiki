@@ -18,7 +18,7 @@ As a baseline or to check a repro, you can kick off a test build (eg, core/testa
 
 ### Sumologic logs
 
-The Sumologic logs are another easy way to check the build system health. Check the `Live Workers` query to get a view of the build status from the build workers.
+The Sumologic logs are essential to checking the health of the build workers and jobs status. Check the `Live Workers` query to get a view of the build status from the build workers. This will also let you know the IP address of the node that the log is coming from, which will be very useful for finding the specific worker to look at if there are issues (see section below).
 
 ## Assessing Job Server Health
 
