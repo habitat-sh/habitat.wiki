@@ -135,9 +135,45 @@ select * from busy_workers;
 
 ## Common Issues
 
-### Stalled Builds
+### Build does not get triggered or is stuck without any progress
 
+If a build is not getting triggered, the most likely causes are:
+* A previous build is in progress (or stuck), and there is already a build queued. You can check this by looking at the groups via the DB as in the section above. If it looks like there is a stuck build, you can unstick it by following the instructions in the page here: https://github.com/habitat-sh/habitat/wiki/Checking-for-stuck-Builder-builds-%5BDebugging%5D.  Alternately, you should now be able to use `hab bldr job cancel` command to cancel the offending job group.
 
+* The job server is not getting or responding to build requests. If the job server is in a bad state, the builds will not even get queued. You can check the job server state by checking the syslog (`journalctl -fu hab-sup`). If it looks like there are errors, you can restart the hab services (`sudo systemctl restart hab-sup`). 
+
+* The router is in a bad state.  SSH into the `production-builder-router-0` node and check the syslog. If you see routing errors, the job server AND/OR the origin server may need to be restarted so that the shards can be re-registered.
+
+* There are no build workers available. This is unlikely, and the Datadog dashboard will show a lot of builds in progress if this happens. Either add more build workers, or wait for the build jobs to complete.
+
+### Builds are failing at the worker with Airlock error
+
+If you suspect an Airlock issue, you can use the following script to check (and fix) things. This assumes you have set up your ssh config as per the Pro Tip in the On Call Engineering Duties doc.
+
+```
+#!/usr/bin/env bash
+
+environment=${1}
+
+airlock_interface="ens4"
+
+for worker in $(grep "Host ${environment}-builder-worker" ~/.ssh/config | awk '{print $2}' | sort); do
+    echo "Worker ${worker}"
+    output=$(ssh ${worker} "ip address show dev ${airlock_interface} | grep 'inet '")
+    if [ -z "$output" ]; then
+        echo "OMG NO IP! Restarting network stack..."
+        ssh ${worker} "sudo /etc/init.d/networking restart"
+    else
+        echo "${output}"
+        echo "${worker} ${airlock_interface} => OK"
+    fi
+    echo "---"
+done
+```
+
+### Builds are hanging because of a Worker crash
+
+There is a known issue where the worker can crash (and builds appear hung) because a github .pem file is missing. You can identify if it is a crash by examining the syslog on a builder worker that has a hung job (you will see a callstack with a JWT-related function). Check to see whether there is a pem file in the `/hab/svc/builder-worker/files' folder (you'll have to do a sudo to look at that dir). You can fix this by just running `hab file upload builder-worker.live $(date +%s) builder-github-app.pem` from the `production-builder-datastore-0` node.
 
 
 
