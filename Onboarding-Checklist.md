@@ -5,16 +5,16 @@ Welcome to the Habitat team!
 # Communication
 ## Slack
 - [ ] Create account on Habitat Community Slack: http://slack.habitat.sh/
-- [ ] Get invite from a team member to join [#standup](https://habitat-sh.slack.com/messages/standup)
+- [ ] Get invite from a team member to join any necessary private channels
 - [ ] Join [#general](https://habitat-sh.slack.com/messages/general) [#core-dev](https://habitat-sh.slack.com/messages/core-dev) [#notifications](https://habitat-sh.slack.com/messages/notifications) [#documentation](https://habitat-sh.slack.com/messages/documentation)
 - [ ] [Get added to @core-maintainers list](https://habitat-sh.slack.com/customize/slackbot)
 ## E-Mail
 - [ ] Get added to `humans@habitat.sh` mailing list.
 # Calendar Events
-Have a team member invite you to the following:
-- [ ] Habitat Standup
-- [ ] Habitat Demo (Recurring
-- [ ] Habitat Retro (Recurring)
+Have a team member invite you to the following recurring events:
+- [ ] Habitat Standup (Daily)
+- [ ] Habitat Demo (Weekly)
+- [ ] Habitat Retro (Fortnightly)
 # Shared Secrets
 Habitat uses 1password for shared secrets management.
 - [ ] Have a team member invite you to 1password.
