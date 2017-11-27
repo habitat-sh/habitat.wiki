@@ -9,7 +9,7 @@
 * Request a review of your Pull Request, once approved, merge the Pull Request
 * Head to https://bldr.habitat.sh/#/origins/core/packages and find your plan
 * Watch the build
-* If the build is successful, do any vetting you need to do.
+* If the build is successful, do any vetting you need to do. (I often do this by creating a sample plan that would use the core plan and set HAB_BLDR_CHANNEL="unstable" in the studio)
 * If all looks good - promote the build to stable
   ```bash
   $ hab pkg promote core/your_package/version/release stable
