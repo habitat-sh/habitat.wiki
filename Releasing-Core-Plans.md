@@ -15,11 +15,6 @@
   $ hab pkg promote core/your_package/version/release stable
   ```
 * Any reverse dependencies in the core origin should rebuild automatically. However, we still need to promote them manually.
-
-Until builds for non-core packages are re-enabled on builder, follow [these instructions](https://github.com/habitat-sh/habitat/wiki/How-to-Bulk-Promote-packages)
-
-
-****NOTE: THESE CURRENTLY DO NOT WORK WHILE BUILDS FOR NON-CORE PACKAGES ARE DISABLED****
 * Check out the builder output for the most recent build for your package on https://bldr.habitat.sh/#/origins/core/packages
 * Look for this line (the number will vary)
   ```bash
