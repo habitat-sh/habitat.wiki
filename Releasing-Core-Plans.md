@@ -14,16 +14,7 @@
   ```bash
   $ hab pkg promote core/your_package/version/release stable
   ```
-* Any reverse dependencies in the core origin should rebuild automatically. However, we still need to promote them manually.
-* Check out the builder output for the most recent build for your package on https://bldr.habitat.sh/#/origins/core/packages
-* Look for this line (the number will vary)
-  ```bash
-    hab-studio: Exported: HAB_BLDR_CHANNEL=bldr-832040326113607680
-  ```
-* Copy the number after "bldr-" - this is your job group id
-* Head back to your terminal and run this command:
-  ```bash
-  $ hab bldr job promote <job_group_id> stable
-  ```
+* Any reverse dependencies in the core origin should rebuild automatically. However, we still need to promote them manually. (NOTE - we only promote core packages!  Don't promote packages for other origins!).
+* See [How to Bulk Promote packages](https://github.com/habitat-sh/habitat/wiki/How-to-Bulk-Promote-packages) for instructions.
 * And you should be done!
 
