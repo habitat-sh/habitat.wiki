@@ -4,6 +4,15 @@ Note: You _MUST_ update to hab 0.39.1 or later in order to properly use the prom
 
 The best way to run the promote is to use the new '--interactive' flag to check the list of successful builds, and weed out any packages that should not be promoted.
 
+To get your group id:
+* Check out the builder output for the most recent build for your package on https://bldr.habitat.sh/#/origins/core/packages
+
+* Look for this line (the number will vary)
+
+  hab-studio: Exported: HAB_BLDR_CHANNEL=bldr-832040326113607680
+
+* Copy the number after "bldr-" - this is your job group id
+
 Make sure to set your preferred EDITOR before issuing the commands, eg:
 
 ```
