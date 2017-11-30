@@ -23,6 +23,7 @@ Adopted from [the rust wiki](https://github.com/rust-lang/rust-wiki-backup/blob/
 | E-easy                            | Straightforward. Recommended for a new contributor. |
 | E-less-easy                       | Variable effort required; may require a mentor. Recommended starting point should be included in the issue. |
 | E-hard                            | Very difficult. Do not attempt without significant relevant experience and motivation. |
+| E-hell-dive | Abandon all hope, ye who enter here. Extremely difficult. If you're not on the core Habitat team, look elsewhere. If you are on the core Habitat team, clear your calendar. |
 | E-mentored                        | Variable effort required; Solid issue to pair on with a mentor. |
 | *LANGUAGE TAGS*                   | Pretty straightforward right? What language the work will involve.  |
 | L-html-css                        |                                                   |
