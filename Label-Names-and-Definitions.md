@@ -18,6 +18,7 @@ Adopted from [the rust wiki](https://github.com/rust-lang/rust-wiki-backup/blob/
 | C-feature                         | New functionality or behavior.                    |
 | C-release                         | Tag used in triggering our release process.       |
 | C-RFC                             | Issue is new/future functionality that requires maintainer discussion. |
+| C-STABILITY                       | A bug that is affecting the stability of the system in some way. Should be treated as critical. |
 | *EFFORT TAGS*                     | Should a contributor undertake, what is the estimated effort level. |
 | E-easy                            | Straightforward. Recommended for a new contributor. |
 | E-less-easy                       | Variable effort required; may require a mentor. Recommended starting point should be included in the issue. |
