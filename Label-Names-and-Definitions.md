@@ -36,6 +36,7 @@ Adopted from [the rust wiki](https://github.com/rust-lang/rust-wiki-backup/blob/
 | *STATUS TAGS*                     | The current status of an issue or pull request.   |
 | S-awaiting-merge                  |                                                   |
 | S-awaiting-review                 |                                                   |
+| S-BLOCKED                         | Work is blocked, pending the completion of some other work. When using this label, add a comment with further background information as needed. |
 | S-needs-decision                  | Issue is waiting on core maintainers to deliver a decision on status. |
 | S-needs-discussion                | Issue requires deliberation from community and core-maintainers. |
 | S-DO-NOT-MERGE                    | 
