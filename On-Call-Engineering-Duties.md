@@ -139,7 +139,7 @@ For Builder issues, please see: https://github.com/habitat-sh/habitat/wiki/Troub
 
 ## Known Issues
 
-### Directory ownership change on builder-api node
+### Unable to log in, error 503s
 
 The most common issue (particularly in acceptance, but also happens in prod) is a current bug where the directory ownership of some of the builder-api-proxy directories get set to `root`. This causes error 503s, inability to log in, build and other failures (and also results in PagerDuty alerts).  
 
@@ -153,6 +153,16 @@ In order to resolve the problem, ssh into the `production-builder-api-0` node an
 ```
 sudo chown -R hab:hab /hab/svc/builder-api-proxy/config
 sudo chown -R hab:hab /hab/svc/builder-api-proxy/var
+```
+
+If this does not resolve the issue, and you are seeing errors like the following in Sumologic API Errors query:
+```
+2017/12/01 19:11:59 [error] 22802#0: *77643 recv() failed (104: Connection reset by peer) while reading response header from upstream, client: 10.0.0.136, server: ip-10-0-0-136, request: "HEAD /v1/status HTTP/1.1", upstream: "http://127.0.0.1:9636/v1/status", host: "10.0.0.136"
+```
+
+then you will need to restart the hab service on the API node (eg, 'live-builder-api-0' or 'acceptance-builder-api-0'):
+```
+sudo systemctl restart hab-sup
 ```
 
 ### net:route:3 TIMEOUT errors
