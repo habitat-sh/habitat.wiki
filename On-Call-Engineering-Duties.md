@@ -192,3 +192,21 @@ Nov 17 01:52:34 ip-10-0-0-45 hab[3176]: builder-router.live(O): ERROR:habitat_bu
 Nov 17 01:52:34 ip-10-0-0-45 hab[3176]: builder-router.live(O): ERROR:habitat_builder_router::server: [err: NO_SHARD, msg: rt:route:2]
 Nov 17 01:52:35 ip-10-0-0-45 hab[3176]: builder-router.live(O): ERROR:habitat_builder_router::server: [err: NO_SHARD, msg: rt:route:2]
 ```
+
+### Missing `ens4` network interfaces on workers
+
+Currently, the ens4 network interface on our workers appears to get lost for an as-yet-undetermined reason. The interface can legitimately "disappear" when it has been used in the network namespace of a running build, but it should be returned afterward.
+
+The fix is being worked on, but in the meantime, if you suspect the interfaces have really been lost (e.g., there aren't any builds running on the worker, but there's no ens4 interface present), you can use the [probe-workers.sh script](https://github.com/habitat-sh/habitat/blob/master/tools/probe-workers.sh) to restart the network stack on the offending machines.
+
+To simply probe workers in the `live` environment, but perform no restarts, run the following:
+
+    probe-workers.sh live
+
+(To do so in acceptance, just use `acceptance` instead of `live`.)
+
+To then restart the networking stacks of machines without an interface, add the -r option:
+
+    probe-workers.sh -r live
+
+NOTE: This script assumes you've set up your SSH configuration using the scripts in the [ssh_helpers](https://github.com/habitat-sh/habitat/tree/master/tools/ssh_helpers) directory!
