@@ -1,6 +1,6 @@
 # Spinning up a new Builder Environment
 
-Please see the REAME of the [Cloud Environments Repo](https://github.com/habitat-sh/cloud-environments)
+Please see the README of the [Cloud Environments Repo](https://github.com/habitat-sh/cloud-environments)
 
 # Modifying Acceptance Infrastructure
 
