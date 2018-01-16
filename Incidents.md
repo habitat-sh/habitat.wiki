@@ -1,8 +1,8 @@
+## Incident Response
 When an outage or other incident occurs:
 
-
-
-## StatusPage.io
+* If you are not On-Call, be sure to notify whomever is currently On-Call
+* Discussion of incident response should occur in the private maintainer channel #bldr-saas
 * Log into StatusPage.io (if you do not have a login, contact a core team member)
 * Click on "Dashboard" in the left hand menu (if it is not already selected)
 * Give the incident a name, and make sure the status is investigating
@@ -10,7 +10,4 @@ When an outage or other incident occurs:
 * Click "Create Incident" 
 * This will auto post to the #general channel of the Habitat Slack
 * This will also auto post to the [@habitatsh twitter account](https://twitter.com/habitatsh)
-* Throughout the incident - be sure to update the incident status when the issue is identified, when the issue is being monitored, and especially when the issue is being resolved.
-
-## Slack
-* Mention the incident in the #incident channel of the internal chef staff slack and direct all conversation to the #incident channel of the habitat slack
+* **Throughout the incident - be sure to update the incident status** when the issue is identified, when the work to correct the discovered issue has started, when the issue is being monitored, and especially when the issue is being resolved. 
