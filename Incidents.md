@@ -2,7 +2,7 @@
 When an outage or other incident occurs:
 
 * If you are not On-Call, be sure to notify whomever is currently On-Call
-* Discussion of incident response should occur in the private maintainer channel #bldr-saas
+* Discussion of incident response should occur in the public maintainer channel #core-dev
 * Log into StatusPage.io (if you do not have a login, contact a core team member)
 * Click on "Dashboard" in the left hand menu (if it is not already selected)
 * Give the incident a name, and make sure the status is investigating
