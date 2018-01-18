@@ -139,7 +139,7 @@ For Builder issues, please see: https://github.com/habitat-sh/habitat/wiki/Troub
 
 ## Known Issues
 
-### Unable to log in, error 503s
+### Unable to log in, error 503s, failure to upload packages
 
 The most common issue (particularly in acceptance, but also happens in prod) is a current bug where the directory ownership of some of the builder-api-proxy directories get set to `root`. This causes error 503s, inability to log in, build and other failures (and also results in PagerDuty alerts).  
 
