@@ -23,6 +23,10 @@ Habitat uses 1password for shared secrets management.
 The Habitat team performs all their development in the open to help promote and encourage a thriving and health community. The JIRA project for habitat is no longer active and should not be used.
 - [Habitat Issue Tracking](https://github.com/habitat-sh/habitat/issues)
 - [Habitat Project Tacking / Kanban Board](https://github.com/habitat-sh/habitat/projects/1)
+# On Call
+- [ ] Read [On Call Engineering Duties](https://github.com/habitat-sh/habitat/wiki/On-Call-Engineering-Duties), [Incidents](https://github.com/habitat-sh/habitat/wiki/Incidents) and [Troubleshooting Builder Services](https://github.com/habitat-sh/habitat/wiki/Troubleshooting-Builder-Services)
+- [ ] Get set up with access to production services
+- [ ] Set up PagerDuty account (notifications and calendars)
 # Books & Documentation
 ## Required Reading
 - [ ] Read the [CONTRIBUTING.md](https://github.com/habitat-sh/habitat/blob/master/CONTRIBUTING.md)
