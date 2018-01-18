@@ -13,3 +13,4 @@ When an outage or other incident occurs:
 * Make sure to also check the #operations channel when paged
 * This will also auto post to the [@habitatsh twitter account](https://twitter.com/habitatsh)
 * **Throughout the incident - be sure to update the incident status** when the issue is identified, when the work to correct the discovered issue has started, when the issue is being monitored, and especially when the issue is being resolved. 
+* **After the incident - update the incident log** located at https://docs.google.com/document/d/1EKZmvBqBAxU2K9qc3gCfhq411mRLAeirS_QwPMQYkMc/edit?usp=sharing
