@@ -9,5 +9,7 @@ When an outage or other incident occurs:
 * Include some details in the Message
 * Click "Create Incident" 
 * This will auto post to the #general channel of the Habitat Slack
+* For non-security incidents, keep the incident related chatter in #core-dev
+* Make sure to also check the #operations channel when paged
 * This will also auto post to the [@habitatsh twitter account](https://twitter.com/habitatsh)
 * **Throughout the incident - be sure to update the incident status** when the issue is identified, when the work to correct the discovered issue has started, when the issue is being monitored, and especially when the issue is being resolved. 
