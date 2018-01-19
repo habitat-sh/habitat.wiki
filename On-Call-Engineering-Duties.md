@@ -121,6 +121,17 @@ for i in {0..127}; do
 
 HINT: If querying the `builder_originsrv` database. All data related to the `core` origin is in `shard_30`.
 
+### Finding the shard id for a thing
+
+Since most of the Habitat services store their data in shards, it is sometimes helpful to know what shard a certain origin, user or account id is stored in. For this purpose, you can use the `op` tool, which is part of the habitat repo. You will need to build the tool yourself, however it's pretty straightforward (cd components/op; cargo build).
+
+Do a 'op --help' to see the params.
+
+Example (checking the shard for the 'core' origin):
+```
+op --shard core
+```
+
 ### Deploying code
 
 If you are in a position where you need to deploy a fix, the builder services (assuming they are up) makes this easy. Once your fix is merged to master, a build hook will kick in and automatically re-build the packages that need to be updated.  Those 'unstable' packages will be picked up and installed automatically on the acceptance environment. Once the fix is validated on acceptance, those packages can be promoted to stable via the hab cli - `hab pkg promote` or `hab bldr job promote` commands.
