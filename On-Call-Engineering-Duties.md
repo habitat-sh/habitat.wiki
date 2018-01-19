@@ -135,7 +135,7 @@ $ op shard core
 
 ### Deploying code
 
-If you are in a position where you need to deploy a fix, the builder services (assuming they are up) makes this easy. Once your fix is merged to master, a build hook will kick in and automatically re-build the packages that need to be updated.  Those 'unstable' packages will be picked up and installed automatically on the acceptance environment. Once the fix is validated on acceptance, those packages can be promoted to stable via the hab cli - `hab pkg promote` or `hab bldr job promote` commands.
+If you are in a position where you need to deploy a fix, the builder services (assuming they are up) makes this easy. Once your fix is merged to master, a build hook will kick in and automatically re-build the packages that need to be updated.  Those 'unstable' packages will be picked up and installed automatically on the acceptance environment. Once the fix is validated on acceptance, those packages can be promoted to stable via the hab UI (there is now a 'Promote to stable' button on the package versions page!), or via the cli - `hab pkg promote` or `hab bldr job promote` commands (note - the `hab bldr job promote` can promote multiple packages in one go, and there is currently no UI equivalent to that yet).
  
 ## The Sentinel bot
  
