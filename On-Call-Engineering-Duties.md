@@ -129,7 +129,7 @@ Do a 'op --help' to see the params.
 
 Example (checking the shard for the 'core' origin):
 ```
-op --shard core
+op shard core
 ```
 
 ### Deploying code
