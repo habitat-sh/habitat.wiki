@@ -13,7 +13,7 @@ The group id can be found via a number of ways:
 
 If you suspect a build group is stuck (symptoms: cannot kick off new builds of that packages), here's a way to check it via the DB.
 
-Log into the 'builder_jobsrv' postgres instance.
+Log into the 'builder_jobsrv' postgres instance. From a studio `psql_local builder_jobsrv` may work for this.
 
 ```
 set search_path to shard_0;
