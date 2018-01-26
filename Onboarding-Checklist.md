@@ -2,6 +2,7 @@ Welcome to the Habitat team!
 
 # Github
 - [ ] Get an invite from a team member to join the habitat-core-maintainers team in the Habitat Github org
+- [ ] Update `MAINTAINERS.md` for [habitat](https://github.com/habitat-sh/habitat/blob/master/MAINTAINERS.md), [builder](https://github.com/habitat-sh/builder/blob/master/MAINTAINERS.md) and [core-plans](https://github.com/habitat-sh/core-plans/blob/master/MAINTAINERS.md) repos
 # Communication
 ## Slack
 - [ ] Create account on Habitat Community Slack: http://slack.habitat.sh/
