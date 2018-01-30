@@ -5,11 +5,11 @@ Habitat uses the free travis-ci.org service (rather than the paid travis-ci.com)
 
 # Travis docker image setup
 ```
-➤ docker run --name travis-debug -dit travisci/ci-amethyst:packer-1512508255-986baf0 /sbin/init
+➤ docker run --privileged --name travis-debug -dit travisci/ci-amethyst:packer-1512508255-986baf0 /sbin/init
 ➤ docker exec -it travis-debug bash -l
 root@6dd8f2496746:/# su - travis
 ```
-The name `travis-debug` is arbitrary and the `6dd8f2496746` identifier is automatically generated. The choice of docker image was a best-guess for what matched the `instance` log output for existing travis builds for habitat. For example:
+The `--privileged` option is necessary for the studio to successfully bind mount directories such as `/dev`. The name `travis-debug` is arbitrary and the `6dd8f2496746` identifier is automatically generated. The choice of docker image was a best-guess for what matched the `instance` log output for existing travis builds for habitat. For example:
 ```
 instance: travis-job-b2e18128-2f18-4c14-b371-f199e1b366aa travis-ci-amethyst-trusty-1512508224-986baf0 (via amqp)
 ```
