@@ -144,6 +144,17 @@ Note that characters need to be escaped in the context of `travis_cmd`.
 * Create `/tmp/builder-github-app.pem` and/or `/tmp/habitat-srv-admin` from the credentials in 1Password to account for the `openssl` call that was removed
 * Optionally replace `sudo apt-get update -qq 2>&1 >/dev/null` with `sudo apt-get update` so progress of this slow command is observable
 
+This would be a good time to take a snapshot of your container so that you can run the image from there while
+iterating on the branch you're trying to get passing tests:
+```
+docker commit --message="Travis before running ci.sh" 6dd8f2496746 travis-debug-snapshot:tag-name
+```
+Where `6dd8f2496746` should be the container ID that shows up in the command prompt (or in `docker ps`). `travis-debug-snapshot` and `tag-name` are arbitrary.
+
 # Run `ci.sh`
 
-For the most readable output, just run `bash ci.sh`, but for debugging purposes `bash -x ci.sh` is often helpful
+For the most readable output, just run `bash ci.sh`, but for debugging purposes `bash -x ci.sh` is often helpful. If there are failures, you can fix things up, push any necessary changes to your remote branch and then run `ci.sh` again. This diverges a bit from the true travis workflow since the workspace is no longer pristine, but it's much faster to iterate on this way. Once you have things running the way you want, you can start over from the base travis image. Or, if you made a snapshot as suggested above, you can restart it:
+```
+➤ docker run --privileged --name=travis-debug-restore -it -u travis travis-debug-snapshot:tag-name /bin/bash -l
+```
+And then just run `ci.sh` again.
