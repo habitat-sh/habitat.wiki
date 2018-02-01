@@ -22,7 +22,6 @@ Habitat uses 1password for shared secrets management.
 - [ ] Setup 1password.
 # Project Tracking and Issue Tracking
 The Habitat team performs all their development in the open to help promote and encourage a thriving and health community. The JIRA project for habitat is no longer active and should not be used.
-- [Habitat Issue Tracking](https://github.com/habitat-sh/habitat/issues)
 - [Habitat Project Tacking / Kanban Board](https://app.zenhub.com/workspace/o/habitat-sh/habitat/boards?repos=36098429,117904306,118536805,46349776,118536855) (Login via GitHub and authorize ZenHub app)
 # On Call
 - [ ] Read [On Call Engineering Duties](https://github.com/habitat-sh/habitat/wiki/On-Call-Engineering-Duties), [Incidents](https://github.com/habitat-sh/habitat/wiki/Incidents) and [Troubleshooting Builder Services](https://github.com/habitat-sh/habitat/wiki/Troubleshooting-Builder-Services)
