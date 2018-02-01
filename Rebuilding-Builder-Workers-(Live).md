@@ -22,5 +22,10 @@ This doc assumes the setup instructions above are up-to-date, and you have been 
 6. Once all the worker instances are re-created, ssh into the `builder-datastore` node, and re-run the `apply_config.sh` script (this ensures that all the key files are properly sent over to the workers).
 7. Update the maintenance window to complete.
 
+### NOTE:
+If you see the following error during worker creation, ignore it - it is verbiage from trying to clean up networks that don't actually exist.
+```
+module.builder_environment.module.builder.null_resource.worker_studio_network (remote-exec): error: Invalid value for '--ns-dir <NS_DIR>': directory '/hab/svc/builder-worker/data/network/airlock-ns' cannot be found, must exist
+```
 
  
