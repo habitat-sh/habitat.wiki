@@ -209,16 +209,14 @@ Nov 17 01:52:35 ip-10-0-0-45 hab[3176]: builder-router.live(O): ERROR:habitat_bu
 
 Currently, the ens4 network interface on our workers appears to get lost for an as-yet-undetermined reason. The interface can legitimately "disappear" when it has been used in the network namespace of a running build, but it should be returned afterward.
 
-The fix is being worked on, but in the meantime, if you suspect the interfaces have really been lost (e.g., there aren't any builds running on the worker, but there's no ens4 interface present), you can use the [probe-workers.sh script](https://github.com/habitat-sh/habitat/blob/master/tools/probe-workers.sh) to restart the network stack on the offending machines.
+The fix is being worked on, but in the meantime, if you suspect the interfaces have really been lost (e.g., there aren't any builds running on the worker, but there's no ens4 interface present), you can use the [probe-workers.sh script](https://github.com/habitat-sh/builder/blob/master/tools/ssh_helpers/airlock.sh) in the [builder](https://github.com/habitat-sh/builder) repository to diagnose potential issues on the offending machines.
 
-To simply probe workers in the `live` environment, but perform no restarts, run the following:
+To simply probe workers in the `live` environment, run the following:
 
-    probe-workers.sh live
+    airlock.sh live
 
 (To do so in acceptance, just use `acceptance` instead of `live`.)
 
-To then restart the networking stacks of machines without an interface, add the -r option:
+The script itself will tell you any remediation steps you might need to take.
 
-    probe-workers.sh -r live
-
-NOTE: This script assumes you've set up your SSH configuration using the scripts in the [ssh_helpers](https://github.com/habitat-sh/habitat/tree/master/tools/ssh_helpers) directory!
+NOTE: This script assumes you've set up your SSH configuration using the scripts in the [ssh_helpers](https://github.com/habitat-sh/builder/tree/master/tools/ssh_helpers) directory!
