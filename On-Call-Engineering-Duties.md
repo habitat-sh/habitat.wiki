@@ -39,6 +39,11 @@ During your on-call rotation, it is expected that you won’t have the same focu
 
 If you'll be unavailable during a portion of your on-call duty, hand off coverage to another member of the team by setting up a PagerDuty override. [See the PagerDuty docs](https://support.pagerduty.com/v1/docs/editing-schedules#section-create-and-delete-overrides) for instructions on how to do that. 
 
+### Pulling in other Team Members
+If you need to pull in other team members to help, and it's after hours, you can use PagerDuty to add "Responders" to an incident; it will take care of notifying them for you, which should work better than you calling them directly, since every team member is not necessarily on our phone's "emergency notification" list, but PagerDuty likely is.
+
+See PagerDuty's documentation on [Adding Responders](https://support.pagerduty.com/docs/adding-users-to-existing-incidents#section-add-responders) for further details.
+
 ## SSH access to prod/acceptance nodes
 
 You will need access to the 1Password shared vault (if you do not have this, ask a core team member) and to the Habitat AWS account (should be through an icon in okta - if you don't have this ask the Chef internal help desk)
