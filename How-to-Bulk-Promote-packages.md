@@ -21,3 +21,9 @@ hab bldr job promote --origin core -i <GROUP ID> <CHANNEL>
 ```
 
 After exiting the editor, you will be prompted one more time for whether you want to promote the package list.  If you want, you can include a '--verbose' flag in the command above, and you will be shown the final list of promotable packages before the prompt.
+
+If you receive an error that the build job is still in progress, you can check its status with:
+
+```
+hab bldr job status <GROUP ID>
+```
