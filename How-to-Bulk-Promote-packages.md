@@ -17,7 +17,7 @@ Make sure to set your preferred EDITOR before issuing the commands, eg:
 
 ```
 export EDITOR=vi
-hab bldr job promote -i <GROUP ID> <CHANNEL>
+hab bldr job promote --origin core -i <GROUP ID> <CHANNEL>
 ```
 
 After exiting the editor, you will be prompted one more time for whether you want to promote the package list.  If you want, you can include a '--verbose' flag in the command above, and you will be shown the final list of promotable packages before the prompt.
