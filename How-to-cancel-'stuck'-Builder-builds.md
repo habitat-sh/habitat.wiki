@@ -13,7 +13,7 @@ The group id can be found via a number of ways:
 
 If you suspect a build group is stuck (symptoms: cannot kick off new builds of that packages), here's a way to check it via the DB.
 
-Log into the 'builder_jobsrv' postgres instance, eg:
+Log into the 'builder_jobsrv' postgres instance, from the *builder datastore* node (which is where we are running the Postgres instances), eg:
 ```
 $ sudo su hab
 $ /hab/pkgs/core/postgresql/9.6.3/20180122233153/bin/psql builder_jobsrv
