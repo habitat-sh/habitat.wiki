@@ -15,7 +15,7 @@ If you suspect a build group is stuck (symptoms: cannot kick off new builds of t
 
 Log into the 'builder_jobsrv' postgres instance, eg:
 ```
-$ sudo su - hab
+$ sudo su hab
 $ /hab/pkgs/core/postgresql/9.6.3/20180122233153/bin/psql builder_jobsrv
 psql (9.6.3, server 9.6.6)
 Type "help" for help.
