@@ -8,9 +8,9 @@ The Habitat team owns and operates our own services.  We are responsible for the
 
 * Access to the habitat team [1Password Shared vault](https://team-habitat.1password.com)
 * Access to [PagerDuty](https://opscode.pagerduty.com) - ask #helpdesk if you need an account
-* Access to [Datadog](https://app.datadoghq.com)
-* Access to [Sumologic](https://service.us2.sumologic.com)
-* Access to [StatusPage](https://www.statuspage.io)
+* Access to [Datadog](https://app.datadoghq.com) - ask any team member to add you
+* Access to [Sumologic](https://service.us2.sumologic.com) - ask team members or account owner (currently @chefsalim) to add you
+* Access to [StatusPage](https://www.statuspage.io) - ask any team member to add you
 * Access to [Pingdom](https://my.pingdom.com) (creds in Chef LastPass) - Pingdom currenty monitors - https://willem.habitat.sh/v1/depot/origins/core
 * Access to the Habitat AWS console (via Okta - you may need Helpdesk to grant access)
 * Ability to ssh to our production environment (see below)
