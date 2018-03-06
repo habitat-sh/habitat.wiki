@@ -77,10 +77,14 @@ Sumologic currently aggregates logs from the builder API and build worker nodes.
 The key Sumologic queries can be found in the `Builder Searches` folder:
 * Live API Errors - 15 min
 * Live API Access
-* Live Workers
+* Live Workers 
+* Live Syslog 
 * Acceptance API Errors - 15 min
 * Acceptance API Access
 * Acceptance Workers
+* Acceptance Syslog
+
+For getting the general lay of the land, the "Live Syslog" can be useful, as it is an aggregated set of the journalctl logs from all the services. For build issues, the "Live Workers" logs can provide useful hints of potential build-specific issues.
 
 Make sure you can run these queries, and also be familiar with the ability to look at a Live Tail session for these queries.
 
