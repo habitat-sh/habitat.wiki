@@ -148,33 +148,11 @@ If a build is not getting triggered, the most likely causes are:
 
 ### Builds are failing at the worker with Airlock error
 
-If you suspect an Airlock issue, you can use the following script to check (and fix) things. This assumes you have set up your ssh config as per the Pro Tip in the On Call Engineering Duties doc.
-
-```
-#!/usr/bin/env bash
-
-environment=${1}
-
-airlock_interface="ens4"
-
-for worker in $(grep "Host ${environment}-builder-worker" ~/.ssh/config | awk '{print $2}' | sort); do
-    echo "Worker ${worker}"
-    output=$(ssh ${worker} "ip address show dev ${airlock_interface} | grep 'inet '")
-    if [ -z "$output" ]; then
-        echo "OMG NO IP! Restarting network stack..."
-        ssh ${worker} "sudo /etc/init.d/networking restart"
-    else
-        echo "${output}"
-        echo "${worker} ${airlock_interface} => OK"
-    fi
-    echo "---"
-done
-```
+If you suspect an Airlock issue, you can use the [airlock.sh script](https://github.com/habitat-sh/builder/blob/master/tools/ssh_helpers/airlock.sh) to check (and fix) things. This assumes you have set up your ssh config as per the Pro Tip in the On Call Engineering Duties doc.
 
 ### Builds are hanging because of a Worker crash
 
 There is a known issue where the worker can crash (and builds appear hung) because a github .pem file is missing. You can identify if it is a crash by examining the syslog on a builder worker that has a hung job (you will see a callstack with a JWT-related function). Check to see whether there is a pem file in the `/hab/svc/builder-worker/files' folder (you'll have to do a sudo to look at that dir). You can fix this by just running `hab file upload builder-worker.live $(date +%s) builder-github-app.pem` from the `live-builder-datastore-0` node.
-
 
 
 
