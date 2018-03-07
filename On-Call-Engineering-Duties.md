@@ -62,11 +62,11 @@ $ ssh -i ~/.aws/habitat-srv-admin ubuntu@node_public_ip_address
 
 Each of the builder services runs in its own AWS instance. You can find these instances by logging in to the Habitat AWS portal. If you do not already have access, ask #helpdesk to add the Habitat AWS Portal app to your OKTA dashboard.  Make sure to add the `X-Environment` column to the search results and search for instances in the `live` environment.
  
-## Current state of Acceptance:
+## Current state of Acceptance
 
 The acceptance environment closely mirrors the live environment with the exception that it runs newer (the latest 'unstable' channel) service releases. Use the AWS portal as described above to locate the acceptance environment builder service instances. The acceptance environment also runs fewer build workers than the production environment.
 
-## Troubleshooting:
+## Troubleshooting
  
 Historically, trouble in production can be resolved by restarting services. However, it should not necessarily be a first resort - at least in production, services should rarely need to be restarted manually, and ideally should only be done if there is some evidence from reading the logs that a restart may be called for. Here are some generic pointers for exploring the status of production.
 
