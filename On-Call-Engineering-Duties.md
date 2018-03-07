@@ -56,7 +56,7 @@ Use that key to ssh into the prod or acceptance node you wish to.
 $ ssh -i ~/.aws/habitat-srv-admin ubuntu@node_public_ip_address
 ```
 
-***Pro Tip***: There are a set of scripts in the `tools/ssh_helpers` directory in the habitat repo. You can use these to automatically populate all the production (and acceptance) nodes in your ssh config, and can then simply refer to the node by it's friendly name, e.g.: `ssh production-builder-api-0`.
+***Pro Tip***: There are a set of scripts in the [`ssh_helpers` directory in the habitat repo](https://github.com/habitat-sh/habitat/tree/master/tools/ssh_helpers). You can use these to automatically populate all the production (and acceptance) nodes in your ssh config, and can then simply refer to the node by it's friendly name, e.g.: `ssh production-builder-api-0`.
 
 ## Current state of Production
 
