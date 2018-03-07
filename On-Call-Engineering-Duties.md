@@ -72,9 +72,9 @@ Historically, trouble in production can be resolved by restarting services. Howe
 
 ### Sumologic logs
 
-Sumologic currently aggregates logs from the builder API and build worker nodes. The Sumologic logs (and particularly it's Live Tail ability) are invaluable for troubleshooting, and should generally be one of the first places to start the troubleshooting session.
+[Sumologic](https://service.us2.sumologic.com) currently aggregates logs from the builder API and build worker nodes. The Sumologic logs (and particularly it's Live Tail ability) are invaluable for troubleshooting, and should generally be one of the first places to start the troubleshooting session.
 
-The key Sumologic queries can be found in the `Builder Searches` folder:
+The key Sumologic queries can be found in the [`Builder Searches` folder](https://service.us2.sumologic.com/ui/bento.html#/library/folder/4391548/4391548):
 * Live API Errors - 15 min
 * Live API Access
 * Live Workers 
