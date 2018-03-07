@@ -86,7 +86,10 @@ The key Sumologic queries can be found in the [`Builder Searches` folder](https:
 
 For getting the general lay of the land, the "Live Syslog" can be useful, as it is an aggregated set of the journalctl logs from all the services. For build issues, the "Live Workers" logs can provide useful hints of potential build-specific issues.
 
-Make sure you can run these queries, and also be familiar with the ability to look at a Live Tail session for these queries.
+Make sure you can run these queries, and also be familiar with the ability to look at a Live Tail session for these queries. You can also install the [livetail CLI](https://github.com/SumoLogic/livetail-cli), create an access key under [preferences](https://service.us2.sumologic.com/ui/bento.html#/preferences), and then tail directly from your terminal like so:
+```
+➤ livetail _sourceCategory=live/syslog
+```
 
 ### Supervisor logs (syslog)
 
