@@ -135,9 +135,9 @@ HINT: If querying the `builder_originsrv` database. All data related to the `cor
 
 ### Finding the shard id for a thing
 
-Since most of the Habitat services store their data in shards, it is sometimes helpful to know what shard a certain origin, user or account id is stored in. For this purpose, you can use the `op` tool, which is part of the habitat repo. You will need to build the tool yourself, however it's pretty straightforward (cd components/op; cargo build).
+Since most of the Habitat services store their data in shards, it is sometimes helpful to know what shard a certain origin, user or account id is stored in. For this purpose, you can use the [`op` tool, which is part of the builder repo](https://github.com/habitat-sh/builder/tree/master/components/op). You can install `op` from Builder with `hab pkg install habitat/builder-op`. If there's a problem with builder and you need to build the tool yourself, it's pretty straightforward (cd components/op; cargo build).
 
-Do a 'op --help' to see the params.
+Do an `op --help` to see the params.
 
 Example (checking the shard for the 'core' origin):
 ```
