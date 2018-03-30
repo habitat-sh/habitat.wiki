@@ -28,7 +28,7 @@ The Habitat team performs all their development in the open to help promote and 
 - [ ] Read [the release process](https://github.com/habitat-sh/habitat/blob/master/RELEASE.md) document
 # Goalie Duties
 - [ ] Get added to all three goalie schedules in PagerDuty ([1](https://opscode.pagerduty.com/schedules#P95E970), [2](https://opscode.pagerduty.com/schedules#P25WFGM), [3](https://opscode.pagerduty.com/schedules#PYGIRIM))
-- [ ] Read [the document describing the duties](https://docs.google.com/document/d/13V4oODp16uXLK8HogLeKKKS0Focu5y7798laQuuUp30/edit#heading=h.upxmwykpd9pe)
+- [ ] Read [the document describing the duties](https://docs.google.com/document/d/1RqZD_-oNN8RKFY6qRi_bzXRQwlTsHLbNE3EJRX3CIzk)
 # On Call
 - [ ] Read [On Call Engineering Duties](https://github.com/habitat-sh/habitat/wiki/On-Call-Engineering-Duties), [Incidents](https://github.com/habitat-sh/habitat/wiki/Incidents) and [Troubleshooting Builder Services](https://github.com/habitat-sh/habitat/wiki/Troubleshooting-Builder-Services)
 - [ ] Get set up with access to production services
