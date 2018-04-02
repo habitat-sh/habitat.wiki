@@ -40,7 +40,9 @@ The Habitat team performs all their development in the open to help promote and 
 ## Recommended
 - [Habitat Tutorial](https://www.habitat.sh/tutorials/)
 - [Habitat Documentation](https://www.habitat.sh/docs/overview/)
-- [Habitat Brown Bag Sessions (videos)](https://drive.google.com/drive/folders/0B99V4YkYOnOjV3NyVXhJTmMtcjQ)
+- [Habitat 101 Video](https://www.youtube.com/watch?v=17nYSmvvDJE)
+- [Getting Started With Habitat Video](https://www.youtube.com/watch?v=MKrR7btZdd0)
+- [Habitat Architecture Brown Bag Sessions (videos)](https://drive.google.com/drive/folders/0B99V4YkYOnOjV3NyVXhJTmMtcjQ)
 - [Builder Architecture Overview (video)](https://habitat-sh.slack.com/files/nellshamrell/F4N64704C/builder-architecture-overview.mp4)
 - [The Rust Programming Language eBook](https://doc.rust-lang.org/book/)
 # Rust Resources
