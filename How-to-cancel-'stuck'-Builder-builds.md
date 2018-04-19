@@ -47,3 +47,18 @@ http DELETE https://bldr.habitat.sh/v1/depot/pkgs/schedule/<group id> Authorizat
 ```
 
 Note that the DELETE can only be issued if you have worker privilege in the auth token.
+
+## Canceling mass builds
+
+Occasionally when we rebuild a plan that many other plans depend on, we kick off an exponential amount of builds.  You can check how many builds are pending through [this Datadog link](https://app.datadoghq.com/screen/221275/live-builder-job-status) (Note - you will need a Datadog account and be added to the Habitat organization on Datadog)
+
+You can get a list of all current groups builds for the core origin with:
+```
+$ hab bldr job status --origin core
+```
+
+Then cancel those builds individually with 
+
+```
+$ hab bldr job cancel <GROUP_ID>
+```
