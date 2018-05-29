@@ -86,10 +86,34 @@ Next, do the following steps:
 
 ```
 sudo su - hab
-/hab/pkgs/core/postgresql/9.6.1/20170514001355/bin/psql builder_jobsrv
+$(hab pkg path core/postgresql)/bin/psql builder_jobsrv
 ```
 
-Once in the psql console, issue the following:
+Once in the psql console, you should see a welcome message and some useful helper commands:
+
+```
+Welcome to Builder
+
+You are connected to database "builder_jobsrv" as user "hab" via socket in "/tmp" at port "5432".
+
+Current time is : Tue May 29 16:20:20 UTC 2018
+
+Useful shortcuts (for builder_jobsrv):
+:au  -- Most recent audit
+:gr  -- Most recent groups
+:jo  -- Most recent jobs
+:pr  -- Most recent projects
+
+Setting search path to shard_0
+SET
+Time: 0.137 ms
+psql (9.6.6)
+Type "help" for help.
+```
+
+As noted in the text above, the psql login script automatically sets the shard to 0. 
+
+If for some reason the shard is not set correctly, you can set it manually:
 ```
 set search_path to shard_0;
 ```
@@ -99,6 +123,10 @@ Now, from the psql console you can look at groups, group_projects, and jobs.
 A *group* is the top level construct that aggregates a set of *group projects*, which define the names of packages to be built, and their states. The builds are specifically identified by *jobs*, which are sent to build workers.
 
 In order to get a quick high level look at the state of groups, you can do the following:
+```
+:gr
+```
+or, you can issue the same command more verbosely:
 ```
 select * from groups order by created_at desc;
 ```
