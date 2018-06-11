@@ -56,7 +56,7 @@ Use that key to ssh into the prod or acceptance node you wish to.
 $ ssh -i ~/.aws/habitat-srv-admin ubuntu@node_public_ip_address
 ```
 
-***Pro Tip***: There are a set of scripts in the [`ssh_helpers` directory in the habitat repo](https://github.com/habitat-sh/builder/tree/master/tools/ssh_helpers). You can use these to automatically populate all the production (and acceptance) nodes in your ssh config, and can then simply refer to the node by it's friendly name, e.g.: `ssh production-builder-api-0`.
+***Pro Tip***: There are a set of scripts in the [`ssh_helpers` directory in the habitat repo](https://github.com/habitat-sh/builder/tree/master/tools/ssh_helpers). You can use these to automatically populate all the production (and acceptance) nodes in your ssh config, and can then simply refer to the node by it's friendly name, e.g.: `ssh live-builder-api-0`.
 
 ## Current state of Production
 
@@ -172,7 +172,7 @@ If this happens, you can confirm by looking at API logs, you will generally see 
 2017/11/16 23:35:05 [error] 41385#0: *2262823 open() "/hab/pkgs/core/builder-api-proxy/5988/20171027084253/app/undefined/v1/depot/pkgs/core/scaffolding-ruby/latest" failed (2: No such file or directory), client: 10.0.0.206, server: ip-10-0-0-147, request: "GET /undefined/v1/depot/pkgs/core/scaffolding-ruby/latest HTTP/1.1", host: "bldr.habitat.sh", referrer: "https://bldr.habitat.sh/
 ```
 
-In order to resolve the problem, ssh into the `production-builder-api-0` node and run the `./fix-permissions.sh` script that can be found in the home directory. For reference, the script does the following:
+In order to resolve the problem, ssh into the `live-builder-api-0` node and run the `./fix-permissions.sh` script that can be found in the home directory. For reference, the script does the following:
 
 ```
 sudo chown -R hab:hab /hab/svc/builder-api-proxy/config
@@ -209,7 +209,7 @@ If this happens, a restart of the hab services (`sudo systemctl restart hab-sup`
 
 ### NO_SHARD errors
 
-Another case where there can be service degradation (for example, builds not getting triggered, or other instances) is when services may not be registering with the router. In order to diagnose this, examine the syslog on the `production-builder-router-0` node. If you see errors that look like the ones below, a restart of a service may be called for. It's not always clear what service should be restarted though. If a build is not getting triggered, or an upload is failing, try restarting the hab services on the `production-builder-jobsrv-0` node. You might also need to look at restarting the originsrv as well.
+Another case where there can be service degradation (for example, builds not getting triggered, or other instances) is when services may not be registering with the router. In order to diagnose this, examine the syslog on the `live-builder-router-0` node. If you see errors that look like the ones below, a restart of a service may be called for. It's not always clear what service should be restarted though. If a build is not getting triggered, or an upload is failing, try restarting the hab services on the `live-builder-jobsrv-0` node. You might also need to look at restarting the originsrv as well.
 
 ```
 Nov 17 01:52:34 ip-10-0-0-45 hab[3176]: builder-router.live(O): ERROR:habitat_builder_router::server: [err: NO_SHARD, msg: rt:route:2]
