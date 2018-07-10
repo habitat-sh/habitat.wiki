@@ -1,5 +1,1 @@
-Welcome to the habitat wiki!
-
-This contains documentation related to onboarding new Habitat team members.
-
-For documentation on Habitat itself, please visit the [Habitat docs site](https://www.habitat.sh/docs/overview/).
+This wiki has moved! For the most up-to-date information, please see the wiki in [the official Habitat Forums](https://forums.habitat.sh/c/wiki).
