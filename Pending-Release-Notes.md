@@ -1,9 +1,14 @@
 ## Improvements
-- Added two new CLI flags to `hab pkg export tar`, giving you more control over what gets included in the final tar ball. The `--no-hab-bin` option excludes the `/hab/bin` (or `C:\hab\bin` on Windows) directory from the exported tar ball. The `--no-hab-sup` option excludes the `core/hab-sup` (Supervisor) and `core/hab-launcher` packages.
 
-- Updates the embedded PowerShell runtime used to execute Habitat Supervisor hooks on windows platforms to 7.2.24.
+- The `hab pkg export tar` command has two new flags that give you more control over what gets included in the exported tar file:
 
-- Updates The .net runtime used by the `windows-service` package to .net 8.
+  - The `--no-hab-bin` option excludes the `/hab/bin` (or `C:\hab\bin` on Windows) directory from the exported tar file.
+  - The `--no-hab-sup` option excludes the `core/hab-sup` (Supervisor) and `core/hab-launcher` packages.
+
+- We updated the embedded PowerShell runtime used to execute Habitat Supervisor hooks on Windows platforms to version 7.2.24.
+
+- We updated the `windows-service` package so it uses version 8 of the .NET runtime.
 
 ## Bug Fixes
-- Add retry logic to `hab pkg install` that avoids `ACCESS DENIED` errors on Windows when antivirus software is scanning new packages.
+
+- We added retry logic to the `hab pkg install` command to prevent `ACCESS DENIED` errors on Windows when antivirus software scans new packages.
