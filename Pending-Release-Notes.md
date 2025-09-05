@@ -12,3 +12,5 @@
 ## Bug Fixes
 
 - We added retry logic to the `hab pkg install` command to prevent `ACCESS DENIED` errors on Windows when antivirus software scans new packages.
+
+- We fixed a bug in `hab pkg uninstall` where the dependencies of a "skipped" package currently running under a supervisor could be uninstalled thereby breaking that running service if it is restarted. All dependencies of any running service will not be uninstalled.
