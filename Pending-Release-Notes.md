@@ -14,5 +14,12 @@
 - Removed deprecated `user.toml` path in `/hab/svc/<service_name>/user.toml`. Please use `/hab/user/<service_name>/config/user.toml` instead.
 - Removed deprecated `--environment` and `--application` arguments from `hab svc load`. These args had been ignored for some time but using them in Chef Habitat 2.0 and greater will result in an error.
 - Removed support for the deprecated `reload` hook. Please use the `reconfigure` hook instead.
-- Removed deprecated `hab sup status` command. Please use `hab svc status` instead.
+- Removed deprecated `hab sup status` alias for `hab svc status`.
+- Removed deprecated `hab apply` alias for `hab config apply`.
+- Removed deprecated `hab install` alias for `hab pkg install`.
+- Removed deprecated `hab run` alias for `hab sup run`.
+- Removed deprecated `hab setup` alias for `hab cli setup
+- Removed deprecated `hab start` alias for `hab svc start`.
+- Removed deprecated `hab stop` alias for `hab svc stop`.
+- Removed deprecated `hab term` alias for `hab sup term`.
 - Removed deprecated support for `hab pkg export docker` command. Please use `hab pkg export container` instead.
