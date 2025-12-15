@@ -4,11 +4,10 @@
 - Upgraded PowerShell version to 7.5.4.
 - Updated several downstream dependencies that addressed various security vulnerabilities and code that was no longer actively maintained.
 - Refresh-channel can be configured in `cli.toml` or `hab cli setup`.
-## Bug Fixes
--
 ## Backward Incompatibilities
 - Updated Handlebars implementation. See our [Upgrade Guide](https://docs.chef.io/habitat/upgrade/#update-handlebars-in-habitat-templates) for potential breaking changes to Chef Habitat template files.
 - Removed support for Linux 2 kernel.
+- Removed Mesos and Cloud Foundry exporters
 - Moved Chef Habitat cli, supervisor, and other component packages from the `core` origin to the `chef` origin.
 - The default channel for `core` packages is no longer `stable` but `base`. See [this documentation](https://docs.chef.io/habitat/supported_packages/package_refresh_strategy/) for more information on the package refresh strategy for `core` packages.
 - Removed deprecated support for hook file names that include underscores (eg. post_run). Please use dashes (eg. post-run) instead.
