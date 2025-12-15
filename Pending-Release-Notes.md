@@ -3,6 +3,7 @@
 ## Improvements
 - Upgraded PowerShell version to 7.5.4.
 - Updated several downstream dependencies that addressed various security vulnerabilities and code that was no longer actively maintained.
+- Refresh-channel can be configured in `cli.toml` or `hab cli setup`.
 ## Bug Fixes
 -
 ## Backward Incompatibilities
