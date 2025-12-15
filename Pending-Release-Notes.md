@@ -1,7 +1,8 @@
 ## New Features
 - Support for Linux ARM architecture (aarch64).
 ## Improvements
-- Upgraded Powershell version to 7.5.4.
+- Upgraded PowerShell version to 7.5.4.
+- Updated several downstream dependencies that addressed various security vulnerabilities and code that was no longer actively maintained.
 ## Bug Fixes
 -
 ## Backward Incompatibilities
