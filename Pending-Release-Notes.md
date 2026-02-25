@@ -4,6 +4,8 @@
 - Upgraded PowerShell version to 7.5.4.
 - Updated several downstream dependencies that addressed various security vulnerabilities and code that was no longer actively maintained.
 - Refresh-channel can be configured in `cli.toml` or `hab cli setup`.
+## Bug Fixes
+- Fix `hab pkg uninstall` to uninstall deps even if they have reverse deps as long as those reverse deps would have been included in the deletion tree.
 ## Backward Incompatibilities
 - Updated Handlebars implementation. See our [Upgrade Guide](https://docs.chef.io/habitat/upgrade/#update-handlebars-in-habitat-templates) for potential breaking changes to Chef Habitat template files.
 - Removed support for Linux 2 kernel.
@@ -23,3 +25,4 @@
 - Removed deprecated `hab stop` alias for `hab svc stop`.
 - Removed deprecated `hab term` alias for `hab sup term`.
 - Removed deprecated support for `hab pkg export docker` command. Please use `hab pkg export container` instead.
+- `hab pkg export container` uses an updated docker cli which defaults to an API version that may be compatible with some docker engines. If exporting a package to a docker image and receiving an error that the API version is too high, one can set the `DOCKER_API_VERSION` environment variable to an acceptable version (eg. `1.41`).
