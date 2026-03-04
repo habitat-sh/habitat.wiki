@@ -26,3 +26,4 @@
 - Removed deprecated `hab term` alias for `hab sup term`.
 - Removed deprecated support for `hab pkg export docker` command. Please use `hab pkg export container` instead.
 - `hab pkg export container` uses an updated docker cli which defaults to an API version that may be compatible with some docker engines. If exporting a package to a docker image and receiving an error that the API version is too high, one can set the `DOCKER_API_VERSION` environment variable to an acceptable version (eg. `1.41`).
+- Entering an interactive Windows Docker Studio via `hab studio enter -D` is only supported on a host that can run a Windows Server 2025 image. This would include Windows 11, Windows Server 2025, and Windows Server 2022 running in Hyper-V mode.
