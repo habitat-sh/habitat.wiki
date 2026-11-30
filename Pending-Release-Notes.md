@@ -22,4 +22,4 @@ hab pkg upload now preserves Builder’s rejection reason—for example, an inva
 
 ## Backwards Incompatibilities
 
-- Windows installer channel selection: When -Channel is omitted, install.ps1 now honors HAB_BLDR_CHANNEL if set; previously it always defaulted to  stable. Pass -Channel stable explicitly to preserve the previous behavior.
+Windows installer channel selection: When -Channel is omitted, install.ps1 now honors HAB_BLDR_CHANNEL if set; previously it always defaulted to  stable. Pass -Channel stable explicitly to preserve the previous behavior.
