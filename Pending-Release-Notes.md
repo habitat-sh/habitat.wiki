@@ -1,37 +1,25 @@
-## New features
-### macOS Apple Silicon: Habitat filesystem and package support (aarch64-darwin)
+##New Features
+###Windows ARM64 support
 
-While the hab CLI has been available on Apple Silicon Macs for some time, this release delivers full Habitat filesystem and package functionality on aarch64-darwin. Specifically, this release brings:
+Chef Habitat now provides native aarch64-windows packages for the hab CLI, Studio, and tar exporter. On Windows ARM64 hosts, install.ps1 detects the host architecture and downloads and installs the corresponding ZIP from packages.chef.io.
 
- - A true Habitat filesystem --- Chef Habitat now provisions and manages /opt/hab on Apple Silicon, mirroring the role /hab plays on Linux. (macOS uses /opt/hab because modern macOS doesn't permit creating directories on the root filesystem.)
- - hab pkg install --- Install packages from Chef Habitat Builder directly on Apple Silicon
- - Native macOS Studio --- Build Habitat packages locally using hab studio enter
- - hab pkg export tar --- Export built packages as tar archives
+The Supervisor and Launcher are not available as native Windows ARM64 packages. Consequently, tar exports on this platform do not include them.
 
-What's not supported
+###Builder channel management
 
- - Habitat Supervisor and Services --- Not supported on macOS (Apple Silicon or Intel)
- - hab pkg export container --- Container export requires a running Docker daemon with Linux container support. Use hab studio -D to build Linux packages and export container images from within a Docker-based Studio instead
- - hab pkg export container from the native macOS Studio --- The native Studio can't access the Docker daemon directly; use the Docker Studio (-D) for container exports
+- Use hab bldr channel list-packages <ORIGIN> <CHANNEL> to list packages in a channel. The command supports --limit , --json, an alternate Builder URL, and authentication for private origins.
+- Use hab bldr channel list <ORIGIN> --filter <STRING> to filter channel names by a case-sensitive substring.
+- Use hab bldr channel promote --check  to check package compatibility before promotion, and --snapshot to create a snapshot channel after promotion. Add --json for structured conflict or snapshot responses.
+Builder compatibility: These promotion options require a recent Builder. Older Builders may ignore them and still promote packages; an empty success response cannot confirm that a compatibility check ran.
 
-Things to know before you start
+###Build environment improvements
 
-Studio isolation uses sandbox-exec, not chroot. The macOS native Studio provides isolation through sandbox-exec, but the /opt/hab filesystem is shared between the Studio and your host. Packages installed during a build persist on the host, and builds aren't guaranteed to be clean between sessions. Progress Chef recommends running the macOS Studio inside a virtual machine (such as UTM or Parallels) to avoid affecting your host Habitat environment.
+ACLOCAL_PATH and CMAKE_PREFIX_PATH are now aggregated from package dependencies, making Autoconf and CMake dependencies easier to discover during builds.
 
-sandbox-exec is deprecated by Apple. The macOS Studio depends on sandbox-exec, which Apple has deprecated in recent macOS releases. Progress Chef is tracking this and will address it in a future release.
+##Bug Fixes
 
-The sandbox may block plan dependencies. Because sandbox-exec starts with all access disabled, some build tools or plan dependencies may encounter permission errors. Use the buildtime_sandbox function in your plan.sh to extend the sandbox configuration with the permissions your plan requires. Run log stream --predicate 'sender="Sandbox"' in a separate terminal to identify blocked operations.
+hab pkg upload now preserves Builder’s rejection reason—for example, an invalid signature or unknown signing key—instead of reporting every rejection as a malformed archive. Permanent rejections are no longer retried.
 
-Building packages requires Xcode Command Line Tools:
+##Backwards Incompatibilities
 
- xcode-select --install
-
-macOS 14 or later required. Both Apple Silicon and Intel Mac support requires macOS Sonoma (14) or later.
-
-## Bug Fixes
-- The aarch64-linux studio now supports a docker based studio.
-- Thread the --auth token through Habitat’s hook templating / PATH construction so the Supervisor can install the required interpreter (e.g., busybox-static) from Builder when running install hooks, even when HAB_AUTH_TOKEN is not set in the environment.
-
-## Backward incompatibilities
-- `hab pkg export container` will no longer download `core/docker` as a runtime dependency. The docker cli must now be independently installed and on the path.
-- `hab pkg export container` will no longer download `core/buildah` when specifying `buildah` in the `--engine` argument. Buildah must now be independently installed and on the path.
+- Windows installer channel selection: When -Channel is omitted, install.ps1 now honors HAB_BLDR_CHANNEL if set; previously it always defaulted to  stable. Pass -Channel stable explicitly to preserve the previous behavior.
